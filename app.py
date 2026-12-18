@@ -83,14 +83,23 @@ if not app.secret_key:
 
 
 
+
 def conectar_bd():
     return mysql.connector.connect(
-        host=os.environ.get("DB_HOST", "127.0.0.1"),
-        port=int(os.environ.get("DB_PORT", "3306")),
-        user=os.environ.get("DB_USER", "root"),
-        password=os.environ.get("DB_PASSWORD", ""),
-        database=os.environ.get("DB_NAME", "sicua")
+        host=os.environ.get("DB_HOST"),
+        port=int(os.environ.get("DB_PORT", "4000")),
+        user=os.environ.get("DB_USER"),
+        password=os.environ.get("DB_PASSWORD"),
+        database=os.environ.get("DB_NAME", "sicua"),
+        ssl_ca=os.path.join(
+            app.root_path,
+            "certificados",
+            "isrgrootx1.pem"
+        ),
+        ssl_verify_cert=True,
+        ssl_verify_identity=True
     )
+
 
 
 
