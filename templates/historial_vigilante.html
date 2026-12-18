@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SICUA - Mi historial</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef3f8;
+            color: #172b43;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .menu {
+            width: 270px;
+            flex-shrink: 0;
+            padding: 28px 18px;
+            color: white;
+            background: linear-gradient(180deg, #071d35, #164674);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            margin: 5px 10px 25px;
+        }
+
+        .usuario {
+            padding: 15px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            background: rgba(255,255,255,.10);
+        }
+
+        .usuario strong, .usuario span {
+            display: block;
+        }
+
+        .usuario span {
+            margin-top: 5px;
+            color: #cbdbea;
+            font-size: 13px;
+        }
+
+        .opcion {
+            display: block;
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+        }
+
+        .opcion:hover, .opcion.activa {
+            background: white;
+            color: #0b3158;
+        }
+
+        .cerrar {
+            display: block;
+            margin-top: 25px;
+            padding: 13px;
+            border-radius: 10px;
+            background: #b83232;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+
+        h1 { color: #0b3158; }
+
+        .tarjeta {
+            padding: 25px;
+            border-radius: 16px;
+            background: white;
+            box-shadow: 0 8px 24px rgba(17,44,70,.07);
+            overflow-x: auto;
+        }
+
+        .contador {
+            margin-bottom: 20px;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        th {
+            padding: 14px;
+            background: #0b3158;
+            color: white;
+            text-align: left;
+        }
+
+        td {
+            padding: 13px;
+            border-bottom: 1px solid #e2eaf1;
+        }
+
+        .permitido {
+            color: #13733d;
+            font-weight: bold;
+        }
+
+        .denegado {
+            color: #b42323;
+            font-weight: bold;
+        }
+
+        .vacio {
+            padding: 35px;
+            text-align: center;
+            color: #718194;
+        }
+
+        @media(max-width: 750px) {
+            .contenedor { flex-direction: column; }
+            .menu { width: 100%; }
+            .contenido { padding: 20px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="contenedor">
+
+    <aside class="menu">
+        <div class="logo">🔐 SICUA</div>
+
+        <div class="usuario">
+            <strong>{{ usuario["nombre"] }}</strong>
+            <span>Vigilante</span>
+        </div>
+
+        <a class="opcion" href="{{ url_for('vigilante') }}">
+            📷 Escanear QR
+        </a>
+
+        <a class="opcion" href="{{ url_for('perfil_vigilante') }}">
+            👤 Mi perfil
+        </a>
+
+        <a class="opcion activa" href="{{ url_for('historial_vigilante') }}">
+            📋 Mi historial
+        </a>
+
+        <a class="opcion" href="{{ url_for('configuracion') }}">
+            ⚙️ Configuración
+        </a>
+
+        <a class="cerrar" href="{{ url_for('logout') }}">
+            ↪ Cerrar sesión
+        </a>
+    </aside>
+
+    <main class="contenido">
+        <h1>Mi historial de validaciones</h1>
+
+        <p>
+            Aquí puedes consultar todos los códigos QR que has
+            validado, tanto permitidos como denegados.
+        </p>
+
+        <section class="tarjeta">
+
+            <div class="contador">
+                {{ historial|length }} validación(es) registrada(s)
+            </div>
+
+            {% if historial %}
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Persona</th>
+                        <th>Código</th>
+                        <th>Tipo</th>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Resultado</th>
+                        <th>Motivo</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for registro in historial %}
+                    <tr>
+                        <td>{{ registro["nombre_usuario"] or "No identificado" }}</td>
+                        <td>{{ registro["codigo_acceso"] or "No disponible" }}</td>
+                        <td>{{ registro["tipo_usuario"] or "No identificado" }}</td>
+                        <td>{{ registro["fecha"] }}</td>
+                        <td>{{ registro["hora"] }}</td>
+                        <td>
+                            {% if registro["estado"] == "Permitido" %}
+                                <span class="permitido">🟢 Permitido</span>
+                            {% else %}
+                                <span class="denegado">🔴 Denegado</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ registro["motivo"] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            {% else %}
+
+            <div class="vacio">
+                <h3>Aún no tienes validaciones registradas</h3>
+                <p>Los intentos de lectura de códigos QR aparecerán aquí.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+    </main>
+</div>
+</body>
+</html>

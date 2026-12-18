@@ -1,0 +1,37 @@
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Archivos privados y contraseñas
+.env
+.env.*
+!.env.example
+
+# Archivos de Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Configuración local de herramientas
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Copias de seguridad de bases de datos
+*.sql
+*.dump
+*.db
+*.sqlite
+*.sqlite3
+static/uploads/perfiles/*
+!static/uploads/perfiles/.gitkeep

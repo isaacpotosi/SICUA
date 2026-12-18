@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SICUA - Configuración</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            color: #222;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+
+        /* =========================
+           MENÚ LATERAL
+        ========================= */
+
+        .menu {
+            width: 290px;
+            background: #164674;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .usuario-menu {
+            background: #315e88;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .usuario-menu span {
+            font-size: 15px;
+        }
+
+        .opcion {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .opcion:hover {
+            background: #315e88;
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        .cerrar {
+            display: block;
+            text-align: center;
+            background: #d63b2c;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 35px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #b92f23;
+        }
+
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .contenido {
+            flex: 1;
+            padding: 35px;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #123f6b;
+        }
+
+        .sistema {
+            font-size: 18px;
+            color: #555;
+        }
+
+
+        /* =========================
+           PANEL
+        ========================= */
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            max-width: 900px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #123f6b;
+            font-size: 30px;
+        }
+
+        .descripcion {
+            color: #555;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+
+        /* =========================
+           MENSAJES
+        ========================= */
+
+        .mensaje {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            background: #fcebea;
+            color: #b92f23;
+            border: 1px solid #efc0bc;
+        }
+
+        .exito {
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            background: #e9f8ef;
+            color: #16733b;
+            border: 1px solid #b9e5c8;
+        }
+
+
+        /* =========================
+           SECCIONES
+        ========================= */
+
+        .seccion {
+            border-top: 1px solid #d9dee3;
+            padding-top: 25px;
+            margin-top: 30px;
+        }
+
+        .seccion:first-of-type {
+            border-top: none;
+            padding-top: 0;
+            margin-top: 0;
+        }
+
+        .seccion h3 {
+            margin-top: 0;
+            color: #123f6b;
+            font-size: 23px;
+        }
+
+
+        /* =========================
+           CAMPOS
+        ========================= */
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            font-weight: bold;
+            color: #123f6b;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #c3cbd3;
+            border-radius: 8px;
+            background: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .campo input:focus {
+            border-color: #205b91;
+            box-shadow:
+                0 0 0 3px
+                rgba(32, 91, 145, 0.12);
+        }
+
+
+        /* =========================
+           BOTÓN
+        ========================= */
+
+        .acciones {
+            margin-top: 25px;
+        }
+
+        .guardar {
+            border: none;
+            border-radius: 9px;
+            padding: 14px 24px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            background: #164674;
+            color: white;
+        }
+
+        .guardar:hover {
+            background: #123b60;
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .contenido {
+                padding: 25px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contenido {
+                padding: 18px;
+            }
+
+            .panel {
+                padding: 22px;
+            }
+
+            .encabezado h1 {
+                font-size: 32px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="contenedor">
+
+
+    <!-- =========================
+         MENÚ ADMINISTRADOR
+    ========================= -->
+
+    <aside class="menu">
+
+    <div class="logo">
+        SICUA
+    </div>
+
+    <div class="subtitulo">
+        Sistema Inteligente de Control de Acceso Universitario
+    </div>
+
+    <div class="usuario-menu">
+
+        <strong>
+            {{ usuario["nombre"] }}
+        </strong>
+
+        <span>
+            {{ usuario["tipo_usuario"] }}
+        </span>
+
+    </div>
+
+    {% set tipo = usuario["tipo_usuario"]|trim|lower %}
+
+
+    {% if tipo == "administrador" %}
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion"
+            href="/profesional"
+        >
+            💼 Información profesional
+        </a>
+
+        <a
+            class="opcion"
+            href="/admin/evento/crear"
+        >
+            📅 Crear evento
+        </a>
+
+        <a
+            class="opcion"
+            href="/admin/usuarios"
+        >
+            👥 Administrar usuarios
+        </a>
+
+        <a
+            class="opcion"
+            href="/control-administrador"
+        >
+            📷 Control de acceso
+        </a>
+
+        <a
+            class="opcion"
+            href="/historial"
+        >
+            📋 Historial general
+        </a>
+
+        <a
+            class="opcion activa"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+    {% elif tipo == "docente" %}
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion"
+            href="/profesional"
+        >
+            💼 Información profesional
+        </a>
+
+        <a
+            class="opcion"
+            href="/mis-accesos"
+        >
+            📋 Mis accesos
+        </a>
+
+        <a
+            class="opcion activa"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+    {% elif tipo == "estudiante" %}
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion"
+            href="/academica"
+        >
+            🎓 Información académica
+        </a>
+
+        <a
+            class="opcion"
+            href="/mis-accesos"
+        >
+            📋 Mis accesos
+        </a>
+
+        <a
+            class="opcion activa"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+    {% elif tipo == "vigilante" %}
+
+        <a
+            class="opcion"
+            href="/vigilante"
+        >
+            📷 Control de acceso
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion activa"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+    {% endif %}
+
+
+    <a
+        class="cerrar"
+        href="/logout"
+    >
+        ↪ Cerrar sesión
+    </a>
+
+</aside>
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Configuración
+            </h1>
+
+            <div class="sistema">
+                Sistema SICUA
+            </div>
+
+        </div>
+
+
+        <section class="panel">
+
+            <h2>
+                Configuración de la cuenta
+            </h2>
+
+            <p class="descripcion">
+                Desde aquí puedes actualizar tu correo
+                electrónico y cambiar la contraseña de tu cuenta.
+            </p>
+
+
+            {% if mensaje %}
+
+                <div class="mensaje">
+                    {{ mensaje }}
+                </div>
+
+            {% endif %}
+
+
+            {% if exito %}
+
+                <div class="exito">
+                    {{ exito }}
+                </div>
+
+            {% endif %}
+
+
+            <form
+                method="POST"
+                action="/configuracion"
+            >
+
+
+                <!-- =========================
+                     CORREO
+                ========================= -->
+
+                <div class="seccion">
+
+                    <h3>
+                        Correo electrónico
+                    </h3>
+
+                    <div class="campo">
+
+                        <label for="correo">
+                            Correo electrónico
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            name="correo"
+                            value="{{ usuario['correo'] }}"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     CONTRASEÑA
+                ========================= -->
+
+                <div class="seccion">
+
+                    <h3>
+                        Cambiar contraseña
+                    </h3>
+
+                    <div class="campo">
+
+                        <label for="contrasena_actual">
+                            Contraseña actual
+                        </label>
+
+                        <input
+                            type="password"
+                            id="contrasena_actual"
+                            name="contrasena_actual"
+                            autocomplete="current-password"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="contrasena_nueva">
+                            Nueva contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="contrasena_nueva"
+                            name="contrasena_nueva"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="confirmar_contrasena">
+                            Confirmar nueva contraseña
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmar_contrasena"
+                            name="confirmar_contrasena"
+                            autocomplete="new-password"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================
+                     GUARDAR
+                ========================= -->
+
+                <div class="acciones">
+
+                    <button
+                        type="submit"
+                        class="guardar"
+                    >
+                        💾 Guardar cambios
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

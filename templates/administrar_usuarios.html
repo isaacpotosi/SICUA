@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SICUA - Administrar usuarios</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            color: #222;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           MENÚ
+        ========================= */
+
+        .menu {
+            width: 290px;
+            background: #164674;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .usuario-menu {
+            background: #315e88;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .usuario-menu span {
+            font-size: 15px;
+        }
+
+        .opcion {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .opcion:hover {
+            background: #315e88;
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        .cerrar {
+            display: block;
+            text-align: center;
+            background: #d63b2c;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 35px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #b92f23;
+        }
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .contenido {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .encabezado {
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 8px;
+            font-size: 40px;
+            color: #123f6b;
+        }
+
+        .encabezado p {
+            margin: 0;
+            color: #555;
+            font-size: 18px;
+        }
+
+        /* =========================
+           PANEL DE BÚSQUEDA
+        ========================= */
+
+        .busqueda-panel {
+            background: #d9dee3;
+            border: 1px solid #c1c8cf;
+            border-radius: 14px;
+            padding: 25px 30px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+            margin-bottom: 25px;
+        }
+
+        .busqueda-panel h2 {
+            margin: 0 0 8px;
+            color: #123f6b;
+            font-size: 27px;
+        }
+
+        .busqueda-panel p {
+            margin: 0 0 20px;
+            color: #4f5963;
+        }
+
+        .formulario-busqueda {
+            display: flex;
+            gap: 12px;
+        }
+
+        .formulario-busqueda input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #aeb7c0;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .formulario-busqueda input:focus {
+            border-color: #205b91;
+        }
+
+        .boton {
+            border: none;
+            border-radius: 8px;
+            padding: 14px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton-buscar {
+            background: #205b91;
+            color: white;
+        }
+
+        .boton-buscar:hover {
+            background: #164674;
+        }
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        .mensaje {
+            background: #eef1f4;
+            border: 1px solid #cbd1d6;
+            color: #4f5963;
+            border-radius: 9px;
+            padding: 15px 18px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           RESULTADOS
+        ========================= */
+
+        .resultados {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .usuario-card {
+            background: white;
+            border: 1px solid #cbd1d6;
+            border-radius: 13px;
+            padding: 22px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+        }
+
+        .usuario-cabecera {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .usuario-nombre {
+            margin: 0 0 6px;
+            color: #123f6b;
+            font-size: 24px;
+        }
+
+        .usuario-nombre-boton {
+    background: transparent;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-weight: bold;
+    text-align: left;
+    cursor: pointer;
+}
+
+.usuario-nombre-boton:hover {
+    text-decoration: underline;
+}
+
+        .usuario-correo {
+            color: #555;
+            margin: 0;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e4e8;
+        }
+
+        .dato {
+            background: #f4f6f8;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .dato strong {
+            display: block;
+            color: #123f6b;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .dato span {
+            color: #444;
+            font-size: 15px;
+        }
+
+        /* =========================
+           ETIQUETAS
+        ========================= */
+
+        .etiqueta {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .administrador {
+            background: #dceaf7;
+            color: #164674;
+        }
+
+        .docente {
+            background: #e5f1e5;
+            color: #356235;
+        }
+
+        .estudiante {
+            background: #f3ead8;
+            color: #765a22;
+        }
+
+        .administrativo {
+            background: #ece2f3;
+            color: #5d3c70;
+        }
+
+        /* =========================
+           ACCIONES
+        ========================= */
+
+        .acciones {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .accion {
+            border: none;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .dar {
+            background: #205b91;
+            color: white;
+        }
+
+        .dar:hover {
+            background: #164674;
+        }
+
+        .quitar {
+            background: #d63b2c;
+            color: white;
+        }
+
+        .quitar:hover {
+            background: #b92f23;
+        }
+
+        /* =========================
+           SIN RESULTADOS
+        ========================= */
+
+        .sin-resultados {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            color: #5d6770;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 900px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .datos {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 650px) {
+
+            .contenido {
+                padding: 20px;
+            }
+
+            .formulario-busqueda {
+                flex-direction: column;
+            }
+
+            .usuario-cabecera {
+                flex-direction: column;
+            }
+
+            .datos {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+
+/* =========================
+   TARJETA DE IDENTIFICACIÓN
+========================= */
+
+.ficha-usuario {
+    position: fixed;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    width: 680px;
+    max-width: calc(100% - 40px);
+    max-height: 85vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 2px solid #164674;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    z-index: 1000;
+}
+
+/* ENCABEZADO AZUL */
+
+.ficha-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 24px;
+    background: #164674;
+    color: white;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+.cerrar-ficha {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* IDENTIFICACIÓN PRINCIPAL */
+
+.ficha-identificacion {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    border-bottom: 2px solid #dce5ee;
+    background: #f8fafc;
+}
+
+/* ESPACIO PARA LA FOTOGRAFÍA */
+
+.ficha-foto {
+    width: 120px;
+    height: 140px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #e4edf5;
+    border: 3px solid #164674;
+    border-radius: 9px;
+    color: #164674;
+    font-size: 38px;
+}
+
+.ficha-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* NOMBRE Y TIPO DE USUARIO */
+
+.ficha-identidad {
+    flex: 1;
+    min-width: 0;
+}
+
+.ficha-subtitulo {
+    display: block;
+    margin-bottom: 12px;
+    color: #52718d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.ficha-identidad h2 {
+    margin: 0 0 12px;
+    color: #123f6b;
+    font-size: 25px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.ficha-tipo {
+    display: inline-block;
+    padding: 7px 14px;
+    background: #dceaf7;
+    color: #164674;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* INFORMACIÓN DEL USUARIO */
+
+.ficha-datos {
+    padding: 22px 25px;
+}
+
+.ficha-datos > #contenidoFichaUsuario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ficha-dato {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    padding: 13px;
+    background: #f3f6f9;
+    border: 1px solid #e0e7ee;
+    border-radius: 9px;
+}
+
+.ficha-dato-titulo {
+    color: #52718d;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+}
+
+.ficha-dato-valor {
+    color: #263b50;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* PIE INSTITUCIONAL */
+
+.ficha-pie {
+    padding: 14px 20px;
+    background: #164674;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 0.3px;
+}
+
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+
+@media (max-width: 700px) {
+    .ficha-usuario {
+        right: 12px;
+        width: calc(100% - 24px);
+        max-width: none;
+    }
+
+    .ficha-identificacion {
+        gap: 15px;
+        padding: 18px;
+    }
+
+    .ficha-foto {
+        width: 95px;
+        height: 115px;
+    }
+
+    .ficha-identidad h2 {
+        font-size: 20px;
+    }
+
+    .ficha-datos {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ficha-datos > #contenidoFichaUsuario {
+        grid-template-columns: 1fr;
+    }
+
+    .ficha-identificacion {
+        align-items: flex-start;
+    }
+}
+
+
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =========================
+         MENÚ LATERAL
+    ========================= -->
+
+    <aside class="menu">
+
+        <div class="logo">
+            SICUA
+        </div>
+
+        <div class="subtitulo">
+            Sistema Inteligente de Control de Acceso Universitario
+        </div>
+
+        <div class="usuario-menu">
+
+            <strong>
+                {{ usuario["nombre"] }}
+            </strong>
+
+            <span>
+                {{ usuario["tipo_usuario"] }}
+            </span>
+
+        </div>
+
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+
+        <a
+            class="opcion"
+            href="/profesional"
+        >
+            💼 Información profesional
+        </a>
+
+
+        <a
+            class="opcion"
+            href="/admin/evento/crear"
+        >
+            📅 Crear evento
+        </a>
+
+
+        <a
+            class="opcion activa"
+            href="/admin/usuarios"
+        >
+            👥 Administrar usuarios
+        </a>
+
+
+        <a
+    class="opcion"
+    href="/control-administrador"
+>
+    🚪 Control de accesos
+</a>
+
+
+        <a
+    class="opcion"
+    href="/historial"
+>
+    📋 Historial
+</a>
+
+
+        <a
+    class="opcion"
+    href="/configuracion"
+>
+    ⚙️ Configuración
+</a>
+
+
+        <a
+            class="cerrar"
+            href="/logout"
+        >
+            ↪ Cerrar sesión
+        </a>
+
+    </aside>
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Administrar usuarios
+            </h1>
+
+            <p>
+                Busca usuarios y administra sus permisos dentro de SICUA.
+            </p>
+
+        </div>
+
+
+        <!-- =========================
+             BÚSQUEDA
+        ========================= -->
+
+        <section class="busqueda-panel">
+
+            <h2>
+                🔎 Buscar usuario
+            </h2>
+
+            <p>
+                Puedes buscar por nombre, correo, documento
+                o código de usuario.
+            </p>
+
+
+            <form
+                class="formulario-busqueda"
+                method="POST"
+                action="/admin/usuarios"
+            >
+
+                <input
+                    type="text"
+                    name="busqueda"
+                    value="{{ busqueda }}"
+                    placeholder="Ejemplo: Carlos Pérez"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="boton boton-buscar"
+                >
+                    Buscar
+                </button>
+
+            </form>
+
+            {% if usuario["correo"]|lower == "admin@sicua.test" %}
+
+                <a
+                    href="{{ url_for('administrar_permisos') }}"
+                    class="boton boton-buscar"
+                    style="
+                        display: inline-block;
+                        margin-top: 18px;
+                        text-decoration: none;
+                    "
+                >
+                    🛡️ Gestionar permisos de usuarios
+                </a>
+
+            {% endif %}
+
+        </section>
+
+        {% if mensaje %}
+
+            <div class="mensaje">
+                {{ mensaje }}
+            </div>
+
+        {% endif %}
+
+
+        <!-- =========================
+             RESULTADOS
+        ========================= -->
+
+        {% if usuarios %}
+
+            <section class="resultados">
+
+                {% for usuario_encontrado in usuarios %}
+
+                    <article class="usuario-card">
+
+                        <div class="usuario-cabecera">
+
+                            <div>
+
+<button
+    type="button"
+    class="usuario-nombre usuario-nombre-boton"
+    data-usuario-id="{{ usuario_encontrado['id'] }}"
+>
+    {{ usuario_encontrado["nombre"] }}
+</button>
+
+                                <p class="usuario-correo">
+                                    {{ usuario_encontrado["correo"] }}
+                                </p>
+
+                            </div>
+
+
+                            {% set tipo = usuario_encontrado["tipo_usuario"]|trim|lower %}
+
+                            {% if tipo == "administrador" %}
+
+                                <span class="etiqueta administrador">
+                                    Administrador
+                                </span>
+
+                            {% elif tipo == "docente" %}
+
+                                <span class="etiqueta docente">
+                                    Docente
+                                </span>
+
+                            {% elif tipo == "estudiante" %}
+
+                                <span class="etiqueta estudiante">
+                                    Estudiante
+                                </span>
+
+                            {% else %}
+
+                                <span class="etiqueta administrativo">
+                                    {{ usuario_encontrado["tipo_usuario"] }}
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="datos">
+
+                            <div class="dato">
+
+                                <strong>
+                                    Documento
+                                </strong>
+
+                                <span>
+                                    {{ usuario_encontrado["documento"] or "No registrado" }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="dato">
+
+                                <strong>
+                                    Código
+                                </strong>
+
+                                <span>
+                                    {{ usuario_encontrado["codigo_estudiantil"] or "No registrado" }}
+                                </span>
+
+                            </div>
+
+
+                            <div class="dato">
+
+                                <strong>
+                                    Estado
+                                </strong>
+
+                                <span>
+                                    {{ usuario_encontrado["estado"] }}
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="acciones">
+
+                            {% if tipo == "administrador" %}
+
+                                {% if usuario_encontrado["id"] != usuario["id"] %}
+
+                                    {% if usuario_encontrado["tipo_usuario_anterior"] %}
+
+                                        <form
+                                            method="POST"
+                                            action="/admin/usuarios/{{ usuario_encontrado['id'] }}/quitar-administrador"
+                                            onsubmit="return confirmarQuitar();"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="accion quitar"
+                                            >
+                                                Quitar administrador
+                                            </button>
+
+                                        </form>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                            {% else %}
+
+                                <form
+                                    method="POST"
+                                    action="/admin/usuarios/{{ usuario_encontrado['id'] }}/dar-administrador"
+                                    onsubmit="return confirmarDar();"
+                                >
+
+                                    <button
+                                        type="submit"
+                                        class="accion dar"
+                                    >
+                                        Dar administrador
+                                    </button>
+
+                                </form>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </section>
+
+        {% elif busqueda %}
+
+            <div class="sin-resultados">
+
+                No se encontraron usuarios con:
+
+                <strong>
+                    {{ busqueda }}
+                </strong>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+<div id="fichaUsuario" class="ficha-usuario" style="display: none;">
+
+    <div class="ficha-superior">
+
+        <strong>SICUA</strong>
+
+        <button
+            type="button"
+            onclick="cerrarInformacionUsuario()"
+            class="cerrar-ficha"
+        >
+            ✕
+        </button>
+
+    </div>
+
+    <div class="ficha-identificacion">
+
+        <div class="ficha-foto">
+            <span>📷</span>
+        </div>
+
+        <div class="ficha-identidad">
+            <span class="ficha-subtitulo">IDENTIFICACIÓN DE USUARIO</span>
+            <h2 id="fichaNombre">Cargando...</h2>
+            <span id="fichaTipo" class="ficha-tipo"></span>
+        </div>
+
+    </div>
+
+    <div class="ficha-datos">
+
+        <div id="contenidoFichaUsuario">
+            Cargando información...
+        </div>
+
+    </div>
+
+    <div class="ficha-pie">
+        Sistema Inteligente de Control de Acceso Universitario
+    </div>
+
+</div>
+
+
+<script>
+
+
+    // Abrir ficha de información del usuario
+    async function abrirInformacionUsuario(usuarioId) {
+
+        const ficha = document.getElementById("fichaUsuario");
+        const contenido = document.getElementById("contenidoFichaUsuario");
+
+        ficha.style.display = "block";
+        contenido.textContent = "Cargando información...";
+
+        try {
+
+            const respuesta = await fetch(
+                `/admin/usuarios/${usuarioId}/informacion`
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(datos.error || "No se pudo consultar el usuario.");
+            }
+
+           contenido.innerHTML = "";
+
+// Nombre y tipo de usuario en la tarjeta
+document.getElementById("fichaNombre").textContent =
+    datos.nombre || "Usuario sin nombre";
+
+document.getElementById("fichaTipo").textContent =
+    datos.tipo_usuario || "Sin tipo de usuario";
+
+    // Fotografía del usuario en el carné
+const contenedorFoto = document.querySelector(".ficha-foto");
+
+contenedorFoto.innerHTML = "";
+
+if (datos.foto_perfil) {
+
+    const imagen = document.createElement("img");
+
+    imagen.src = `/static/${datos.foto_perfil}`;
+    imagen.alt = "Fotografía del usuario";
+
+    contenedorFoto.appendChild(imagen);
+
+} else {
+
+    const icono = document.createElement("span");
+
+    icono.textContent = "📷";
+
+    contenedorFoto.appendChild(icono);
+
+}
+
+// Información organizada
+const campos = [
+    ["Documento", datos.documento],
+    ["Correo electrónico", datos.correo],
+    ["Código estudiantil", datos.codigo_estudiantil],
+    ["Carrera", datos.carrera],
+    ["Semestre", datos.semestre],
+    ["Estado", datos.estado],
+    ["Cargo", datos.cargo],
+    ["Profesión", datos.profesion],
+    ["Área", datos.area],
+    ["Dependencia", datos.dependencia],
+    ["Correo institucional", datos.correo_institucional]
+];
+
+campos.forEach(([etiqueta, valor]) => {
+
+    const fila = document.createElement("div");
+    fila.className = "ficha-dato";
+
+    const titulo = document.createElement("span");
+    titulo.className = "ficha-dato-titulo";
+    titulo.textContent = etiqueta;
+
+    const texto = document.createElement("strong");
+    texto.className = "ficha-dato-valor";
+    texto.textContent = valor || "No registrado";
+
+    fila.appendChild(titulo);
+    fila.appendChild(texto);
+
+    contenido.appendChild(fila);
+
+});
+
+        } catch (error) {
+
+            contenido.textContent = error.message;
+
+        }
+    }
+
+    // Cerrar ficha
+    function cerrarInformacionUsuario() {
+
+        document.getElementById("fichaUsuario").style.display = "none";
+
+    }
+
+
+// Permitir abrir la ficha haciendo clic en toda la tarjeta
+document.querySelectorAll(".usuario-card").forEach(tarjeta => {
+
+    tarjeta.style.cursor = "pointer";
+
+    tarjeta.addEventListener("click", function(event) {
+
+        // No abrir la ficha al pulsar botones o formularios
+        if (event.target.closest("button, form, a, input")) {
+            return;
+        }
+
+        const botonNombre = this.querySelector(".usuario-nombre-boton");
+
+        if (botonNombre) {
+            const usuarioId = botonNombre.dataset.usuarioId;
+            abrirInformacionUsuario(usuarioId);
+        }
+
+    });
+
+});
+
+
+    function confirmarDar() {
+
+        return confirm(
+            "¿Deseas otorgar permisos de administrador a este usuario?"
+        );
+
+    }
+
+
+    function confirmarQuitar() {
+
+        return confirm(
+            "¿Deseas quitar los permisos de administrador a este usuario?"
+        );
+
+    }
+
+</script>
+
+</body>
+
+</html>

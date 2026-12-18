@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SICUA - Información académica</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            color: #222;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           MENÚ LATERAL
+        ========================= */
+
+        .menu {
+            width: 290px;
+            background: #164674;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .usuario-menu {
+            background: #315e88;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .usuario-menu span {
+            font-size: 15px;
+        }
+
+        .opcion {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .opcion:hover {
+            background: #315e88;
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        .cerrar {
+            display: block;
+            text-align: center;
+            background: #d63b2c;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 35px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #b92f23;
+        }
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .contenido {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+            background: #e8edf2;
+        }
+
+        .encabezado {
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 8px;
+            font-size: 40px;
+            color: #123f6b;
+        }
+
+        .encabezado p {
+            margin: 0;
+            color: #555;
+            font-size: 18px;
+        }
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        .mensaje {
+            background: #dff2df;
+            border: 1px solid #a9d5a9;
+            color: #286228;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        /* =========================
+           PANEL
+        ========================= */
+
+        .panel {
+            background: #d9dee3;
+            border: 1px solid #c1c8cf;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+            color: #123f6b;
+            font-size: 29px;
+        }
+
+        .descripcion {
+            margin: 0 0 25px;
+            color: #4f5963;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           FORMULARIO
+        ========================= */
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            font-weight: bold;
+            color: #123f6b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .campo input,
+        .selector-input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #aeb7c0;
+            border-radius: 8px;
+            background: white;
+            color: #222;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .campo input:focus,
+        .selector-input:focus {
+            border-color: #205b91;
+            box-shadow: 0 0 0 2px rgba(32, 91, 145, 0.12);
+        }
+
+        /* =========================
+           SELECTOR PERSONALIZADO
+        ========================= */
+
+        .selector {
+            position: relative;
+            width: 100%;
+        }
+
+        .selector-input {
+            padding-right: 48px;
+        }
+
+        .selector-flecha {
+            position: absolute;
+            right: 0;
+            top: 0;
+            width: 45px;
+            height: 100%;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+            color: #123f6b;
+            z-index: 3;
+        }
+
+        .selector-lista {
+            display: none;
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(100% + 4px);
+            background: white;
+            border: 1px solid #aeb7c0;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            max-height: 240px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .selector-lista.abierta {
+            display: block;
+        }
+
+        .selector-opcion {
+            padding: 12px 14px;
+            cursor: pointer;
+            font-size: 15px;
+            color: #222;
+            background: white;
+        }
+
+        .selector-opcion:hover {
+            background: #e8edf2;
+            color: #164674;
+        }
+
+        .selector-opcion.seleccionada {
+            background: #164674;
+            color: white;
+        }
+
+        .selector-vacio {
+            padding: 12px 14px;
+            color: #68727c;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CAMPOS PROTEGIDOS
+        ========================= */
+
+        .campo-protegido {
+            background: #eef1f4 !important;
+            color: #555 !important;
+        }
+
+        .ayuda {
+            margin-top: 6px;
+            color: #68727c;
+            font-size: 13px;
+        }
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        .acciones {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .boton {
+            border: none;
+            border-radius: 8px;
+            padding: 14px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .boton-guardar {
+            background: #205b91;
+            color: white;
+        }
+
+        .boton-guardar:hover {
+            background: #164674;
+        }
+
+        .boton-cancelar {
+            background: #737d86;
+            color: white;
+        }
+
+        .boton-cancelar:hover {
+            background: #5f6870;
+        }
+
+        /* =========================
+           INFORMACIÓN
+        ========================= */
+
+        .nota {
+            margin-top: 25px;
+            padding: 16px 18px;
+            background: #eef1f4;
+            border-radius: 9px;
+            border: 1px solid #cbd1d6;
+            color: #4f5963;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .contenido {
+                padding: 25px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contenido {
+                padding: 18px;
+            }
+
+            .encabezado h1 {
+                font-size: 32px;
+            }
+
+            .panel {
+                padding: 22px 18px;
+            }
+
+            .panel h2 {
+                font-size: 25px;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .boton {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =========================
+         MENÚ LATERAL
+    ========================= -->
+
+    <aside class="menu">
+
+    <div class="logo">
+        SICUA
+    </div>
+
+    <div class="subtitulo">
+        Sistema Inteligente de Control de Acceso Universitario
+    </div>
+
+    <div class="usuario-menu">
+
+        <strong>
+            {{ usuario["nombre"] }}
+        </strong>
+
+        <span>
+            {{ usuario["tipo_usuario"] }}
+        </span>
+
+    </div>
+
+
+    <a
+        class="opcion"
+        href="/panel"
+    >
+        🏠 Inicio
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/perfil"
+    >
+        👤 Mi perfil
+    </a>
+
+
+    <a
+        class="opcion activa"
+        href="/academica"
+    >
+        🎓 Información académica
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/mis-accesos"
+    >
+        📋 Mis accesos
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/configuracion"
+    >
+        ⚙️ Configuración
+    </a>
+
+
+    <a
+        class="cerrar"
+        href="/logout"
+    >
+        ↪ Cerrar sesión
+    </a>
+
+</aside>
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Información académica
+            </h1>
+
+            <p>
+                Configura y actualiza tu información académica.
+            </p>
+
+        </div>
+
+
+        {% if mensaje %}
+
+            <div class="mensaje">
+                {{ mensaje }}
+            </div>
+
+        {% endif %}
+
+
+        <section class="panel">
+
+            <h2>
+                Mis datos académicos
+            </h2>
+
+            <p class="descripcion">
+                Puedes actualizar tu información personal y académica.
+                Los cambios se guardarán directamente en la base de
+                datos de SICUA.
+            </p>
+
+
+            <form
+                class="formulario"
+                method="POST"
+                action="/academica"
+            >
+
+                <div class="campo">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        value="{{ usuario['nombre'] or '' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="documento">
+                        Documento
+                    </label>
+
+                    <input
+                        type="text"
+                        id="documento"
+                        name="documento"
+                        value="{{ usuario['documento'] or '' }}"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="correo">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo"
+                        name="correo"
+                        value="{{ usuario['correo'] or '' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="codigo_estudiantil">
+                        Código estudiantil
+                    </label>
+
+                    <input
+                        type="text"
+                        id="codigo_estudiantil"
+                        name="codigo_estudiantil"
+                        value="{{ usuario['codigo_estudiantil'] or '' }}"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+                                <!-- =========================
+                     CARRERA
+                     ESCRIBIR O SELECCIONAR
+                ========================= -->
+
+                <div class="campo">
+
+                    <label for="carrera">
+                        Carrera
+                    </label>
+
+                    <div class="selector">
+
+                        <input
+                            type="text"
+                            id="carrera"
+                            name="carrera"
+                            class="selector-input"
+                            value="{{ usuario['carrera'] or '' }}"
+                            autocomplete="off"
+                            placeholder="Escribe o selecciona una carrera"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="selector-flecha"
+                            id="boton-carrera"
+                            aria-label="Mostrar carreras"
+                        >
+                            ▼
+                        </button>
+
+                        <div
+                            class="selector-lista"
+                            id="lista-carreras"
+                        >
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Administración de Negocios Internacionales"
+                            >
+                                Administración de Negocios Internacionales
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Agronomía"
+                            >
+                                Agronomía
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Arquitectura"
+                            >
+                                Arquitectura
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Ingeniería Civil"
+                            >
+                                Ingeniería Civil
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Ingeniería de Sistemas"
+                            >
+                                Ingeniería de Sistemas
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Sociología"
+                            >
+                                Sociología
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Turismo"
+                            >
+                                Turismo
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Tecnología en Construcciones Civiles"
+                            >
+                                Tecnología en Construcciones Civiles
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="Tecnología en Producción Piscícola"
+                            >
+                                Tecnología en Producción Piscícola
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <span class="ayuda">
+                        Puedes escribir la carrera manualmente o abrir la lista y seleccionar una.
+                    </span>
+
+                </div>
+
+
+                <!-- =========================
+                     SEMESTRE
+                     ESCRIBIR O SELECCIONAR
+                ========================= -->
+
+                <div class="campo">
+
+                    <label for="semestre">
+                        Semestre
+                    </label>
+
+                    <div class="selector">
+
+                        <input
+                            type="text"
+                            id="semestre"
+                            name="semestre"
+                            class="selector-input"
+                            value="{{ usuario['semestre'] or '' }}"
+                            autocomplete="off"
+                            inputmode="numeric"
+                            maxlength="2"
+                            placeholder="Escribe o selecciona un semestre"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="selector-flecha"
+                            id="boton-semestre"
+                            aria-label="Mostrar semestres"
+                        >
+                            ▼
+                        </button>
+
+                        <div
+                            class="selector-lista"
+                            id="lista-semestres"
+                        >
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="1"
+                            >
+                                1
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="2"
+                            >
+                                2
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="3"
+                            >
+                                3
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="4"
+                            >
+                                4
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="5"
+                            >
+                                5
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="6"
+                            >
+                                6
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="7"
+                            >
+                                7
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="8"
+                            >
+                                8
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="9"
+                            >
+                                9
+                            </div>
+
+                            <div
+                                class="selector-opcion"
+                                data-valor="10"
+                            >
+                                10
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <span class="ayuda">
+                        Puedes escribir el semestre o abrir la lista y seleccionar del 1 al 10.
+                    </span>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Tipo de usuario
+                    </label>
+
+                    <input
+                        class="campo-protegido"
+                        type="text"
+                        value="{{ usuario['tipo_usuario'] }}"
+                        readonly
+                    >
+
+                    <span class="ayuda">
+                        Este dato solo puede ser modificado por un administrador autorizado.
+                    </span>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Estado de la cuenta
+                    </label>
+
+                    <input
+                        class="campo-protegido"
+                        type="text"
+                        value="{{ usuario['estado'] }}"
+                        readonly
+                    >
+
+                    <span class="ayuda">
+                        El estado de la cuenta es administrado por SICUA.
+                    </span>
+
+                </div>
+
+
+                <div class="acciones">
+
+                    <button
+                        type="submit"
+                        class="boton boton-guardar"
+                    >
+                        💾 Guardar cambios
+                    </button>
+
+                    <a
+                        href="/panel"
+                        class="boton boton-cancelar"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <div class="nota">
+
+                <strong>Importante:</strong>
+                cuando guardes los cambios, la información se actualizará
+                en MySQL. La próxima vez que ingreses a SICUA aparecerán
+                los datos que hayas guardado.
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const carreraInput = document.getElementById("carrera");
+    const botonCarrera = document.getElementById("boton-carrera");
+    const listaCarreras = document.getElementById("lista-carreras");
+
+    const semestreInput = document.getElementById("semestre");
+    const botonSemestre = document.getElementById("boton-semestre");
+    const listaSemestres = document.getElementById("lista-semestres");
+
+    const opcionesCarrera =
+        listaCarreras.querySelectorAll(".selector-opcion");
+
+    const opcionesSemestre =
+        listaSemestres.querySelectorAll(".selector-opcion");
+
+
+    function cerrarCarrera() {
+        listaCarreras.classList.remove("abierta");
+    }
+
+
+    function cerrarSemestre() {
+        listaSemestres.classList.remove("abierta");
+    }
+
+
+    /* =========================
+       BOTÓN DE CARRERA
+    ========================= */
+
+    botonCarrera.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        cerrarSemestre();
+
+        listaCarreras.classList.toggle("abierta");
+
+        opcionesCarrera.forEach(function (opcion) {
+            opcion.style.display = "block";
+        });
+
+    });
+
+
+    /* =========================
+       BOTÓN DE SEMESTRE
+    ========================= */
+
+    botonSemestre.addEventListener("click", function (event) {
+
+        event.stopPropagation();
+
+        cerrarCarrera();
+
+        listaSemestres.classList.toggle("abierta");
+
+        opcionesSemestre.forEach(function (opcion) {
+            opcion.style.display = "block";
+        });
+
+    });
+
+
+    /* =========================
+       SELECCIONAR CARRERA
+    ========================= */
+
+    opcionesCarrera.forEach(function (opcion) {
+
+        opcion.addEventListener("click", function () {
+
+            carreraInput.value = opcion.dataset.valor;
+
+            cerrarCarrera();
+
+        });
+
+    });
+
+
+    /* =========================
+       SELECCIONAR SEMESTRE
+    ========================= */
+
+    opcionesSemestre.forEach(function (opcion) {
+
+        opcion.addEventListener("click", function () {
+
+            semestreInput.value = opcion.dataset.valor;
+
+            cerrarSemestre();
+
+            validarSemestre();
+
+        });
+
+    });
+
+
+    /* =========================
+       BUSCAR CARRERA ESCRIBIENDO
+    ========================= */
+
+    carreraInput.addEventListener("input", function () {
+
+        const texto =
+            carreraInput.value.toLowerCase().trim();
+
+        let visibles = 0;
+
+
+        opcionesCarrera.forEach(function (opcion) {
+
+            const nombre =
+                opcion.dataset.valor.toLowerCase();
+
+
+            if (
+                texto === "" ||
+                nombre.includes(texto)
+            ) {
+
+                opcion.style.display = "block";
+
+                visibles++;
+
+            } else {
+
+                opcion.style.display = "none";
+
+            }
+
+        });
+
+
+        if (visibles > 0) {
+
+            listaCarreras.classList.add("abierta");
+
+        } else {
+
+            cerrarCarrera();
+
+        }
+
+    });
+
+
+    /* =========================
+       ENTRAR AL CAMPO CARRERA
+    ========================= */
+
+    carreraInput.addEventListener("focus", function () {
+
+        opcionesCarrera.forEach(function (opcion) {
+
+            opcion.style.display = "block";
+
+        });
+
+    });
+
+
+    /* =========================
+       ENTRAR AL CAMPO SEMESTRE
+    ========================= */
+
+    semestreInput.addEventListener("focus", function () {
+
+        opcionesSemestre.forEach(function (opcion) {
+
+            opcion.style.display = "block";
+
+        });
+
+    });
+
+
+    /* =========================
+       VALIDAR SEMESTRE
+    ========================= */
+
+    function validarSemestre() {
+
+        const valor =
+            semestreInput.value.trim();
+
+
+        if (!/^(?:[1-9]|10)$/.test(valor)) {
+
+            semestreInput.setCustomValidity(
+                "El semestre debe estar entre 1 y 10."
+            );
+
+        } else {
+
+            semestreInput.setCustomValidity("");
+
+        }
+
+    }
+
+
+    semestreInput.addEventListener(
+        "input",
+        validarSemestre
+    );
+    semestreInput.addEventListener("input", function () {
+
+    const valor = semestreInput.value;
+
+    if (valor !== "" && Number(valor) > 10) {
+        semestreInput.value = "10";
+    }
+
+});
+
+
+    semestreInput.addEventListener(
+        "change",
+        validarSemestre
+    );
+
+
+    /* =========================
+       CERRAR LISTAS AL HACER
+       CLIC FUERA
+    ========================= */
+
+    document.addEventListener("click", function (event) {
+
+        if (
+            !listaCarreras.contains(event.target) &&
+            event.target !== carreraInput &&
+            event.target !== botonCarrera
+        ) {
+
+            cerrarCarrera();
+
+        }
+
+
+        if (
+            !listaSemestres.contains(event.target) &&
+            event.target !== semestreInput &&
+            event.target !== botonSemestre
+        ) {
+
+            cerrarSemestre();
+
+        }
+
+    });
+
+
+    /* =========================
+       VALIDAR ANTES DE GUARDAR
+    ========================= */
+
+    const formulario =
+        carreraInput.closest("form");
+
+
+    formulario.addEventListener("submit", function (event) {
+
+        validarSemestre();
+
+
+        if (
+            !/^(?:[1-9]|10)$/.test(
+                semestreInput.value.trim()
+            )
+        ) {
+
+            event.preventDefault();
+
+            semestreInput.focus();
+
+            alert(
+                "El semestre debe estar entre 1 y 10."
+            );
+
+        }
+
+    });
+
+});
+</script>
+
+</body>
+</html>

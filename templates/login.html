@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SICUA - Iniciar sesión</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 30px;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071d35 0%,
+                    #0b3158 48%,
+                    #164674 100%
+                );
+
+            color: #172b43;
+
+        }
+
+
+        /* =========================================
+           FONDO DECORATIVO
+        ========================================= */
+
+        .fondo {
+
+            position: fixed;
+
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+
+        }
+
+
+        .circulo {
+
+            position: absolute;
+
+            border-radius: 50%;
+
+            opacity: 0.12;
+
+            background: #ffffff;
+
+        }
+
+
+        .circulo.uno {
+
+            width: 360px;
+
+            height: 360px;
+
+            top: -180px;
+
+            left: -100px;
+
+        }
+
+
+        .circulo.dos {
+
+            width: 420px;
+
+            height: 420px;
+
+            bottom: -220px;
+
+            right: -120px;
+
+        }
+
+
+        /* =========================================
+           TARJETA PRINCIPAL
+        ========================================= */
+
+        .contenedor {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: min(
+                980px,
+                96%
+            );
+
+            min-height: 500px;
+
+            display: grid;
+
+            grid-template-columns:
+                0.95fr
+                1.25fr;
+
+            background: white;
+
+            border-radius: 24px;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 25px 70px
+                rgba(0, 0, 0, 0.28);
+
+        }
+
+
+        /* =========================================
+           INFORMACIÓN SICUA
+        ========================================= */
+
+        .informacion {
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding: 55px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    160deg,
+                    #071d35,
+                    #0b3158 55%,
+                    #164674
+                );
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 14px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .logo-icono {
+
+            width: 58px;
+
+            height: 58px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 16px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.13
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.20
+                );
+
+            font-size: 29px;
+
+        }
+
+
+        .logo-texto {
+
+            font-size: 42px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .informacion h1 {
+
+            margin: 0 0 16px;
+
+            font-size: 32px;
+
+            line-height: 1.15;
+
+        }
+
+
+        .informacion p {
+
+            margin: 0;
+
+            max-width: 410px;
+
+            color:
+                #dce9f6;
+
+            font-size: 17px;
+
+            line-height: 1.65;
+
+        }
+
+
+        .linea {
+
+            width: 70px;
+
+            height: 4px;
+
+            margin:
+                24px 0;
+
+            border-radius: 10px;
+
+            background: #72aee4;
+
+        }
+
+
+        .caracteristicas {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+
+            margin-top: 8px;
+
+        }
+
+
+        .caracteristica {
+
+            padding: 13px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            color: #eaf3fb;
+
+            font-size: 14px;
+
+        }
+
+
+        /* =========================================
+           FORMULARIO
+        ========================================= */
+
+        .formulario {
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            padding:
+                45px 60px;
+
+            background: #ffffff;
+
+        }
+
+
+        .formulario h2 {
+
+            margin: 0;
+
+            color: #0b3158;
+
+            font-size: 30px;
+
+        }
+
+
+        .formulario .subtitulo {
+
+            margin:
+                8px 0 25px;
+
+            color: #66788b;
+
+            font-size: 15px;
+
+        }
+
+
+        .mensaje {
+
+            margin-bottom: 18px;
+
+            padding: 13px 15px;
+
+            border-radius: 10px;
+
+            background: #fff1f1;
+
+            border-left:
+                4px solid
+                #c62828;
+
+            color: #9b1c1c;
+
+            font-size: 14px;
+
+        }
+
+
+        label {
+
+            display: block;
+
+            margin-top: 14px;
+
+            margin-bottom: 7px;
+
+            color: #23384f;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+        }
+
+
+        input,
+        select {
+
+            width: 100%;
+
+            padding:
+                14px 15px;
+
+            border:
+                1px solid
+                #ccd6e0;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #f9fbfd;
+
+            color: #172b43;
+
+            font-size: 15px;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        input:focus,
+        select:focus {
+
+            border-color:
+                #164674;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    22,
+                    70,
+                    116,
+                    0.12
+                );
+
+        }
+
+
+        .campo-con-ojo {
+
+            position: relative;
+
+        }
+
+
+        .campo-con-ojo input {
+
+            padding-right: 52px;
+
+        }
+
+
+        .ojo {
+
+            position: absolute;
+
+            right: 12px;
+
+            top: 8px;
+
+            width: 42px;
+
+            height: 42px;
+
+            border: 0;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            font-size: 19px;
+
+            border-radius: 8px;
+
+        }
+
+
+        .ojo:hover {
+
+            background:
+                #edf3f8;
+
+        }
+
+
+        .boton {
+
+            width: 100%;
+
+            margin-top: 23px;
+
+            padding: 15px;
+
+            border: 0;
+
+            border-radius: 10px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071d35,
+                    #164674
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 18px
+                rgba(
+                    11,
+                    49,
+                    88,
+                    0.24
+                );
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .boton:hover {
+
+            transform:
+                translateY(-1px);
+
+            box-shadow:
+                0 11px 22px
+                rgba(
+                    11,
+                    49,
+                    88,
+                    0.30
+                );
+
+        }
+
+
+        .evento {
+
+            margin-top: 17px;
+
+            padding: 13px 15px;
+
+            border-radius: 10px;
+
+            background: #edf8f3;
+
+            border-left:
+                4px solid
+                #16855b;
+
+            color: #126644;
+
+            font-size: 14px;
+
+            line-height: 1.45;
+
+        }
+
+
+        .registro {
+
+            display: block;
+
+            margin-top: 18px;
+
+            text-align: center;
+
+            color: #164674;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            text-decoration: none;
+
+        }
+
+
+        .registro:hover {
+
+            text-decoration: underline;
+
+        }
+
+
+        .pie {
+
+            margin-top: 22px;
+
+            text-align: center;
+
+            color: #8996a3;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            body {
+
+                padding: 18px;
+
+            }
+
+
+            .contenedor {
+
+                grid-template-columns: 1fr;
+
+                width: min(
+                    620px,
+                    100%
+                );
+
+            }
+
+
+            .informacion {
+
+                padding: 38px;
+
+            }
+
+
+            .informacion h1 {
+
+                font-size: 28px;
+
+            }
+
+
+            .formulario {
+
+                padding:
+                    35px 38px;
+
+            }
+
+        }
+
+
+        @media (max-width: 520px) {
+
+            .informacion {
+
+                padding: 30px 25px;
+
+            }
+
+
+            .formulario {
+
+                padding:
+                    30px 25px;
+
+            }
+
+
+            .logo-texto {
+
+                font-size: 34px;
+
+            }
+
+
+            .caracteristicas {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="fondo">
+
+        <div class="circulo uno"></div>
+
+        <div class="circulo dos"></div>
+
+    </div>
+
+
+    <main class="contenedor">
+
+
+        <!-- =====================================
+             PRESENTACIÓN SICUA
+        ====================================== -->
+
+        <section class="informacion">
+
+            <div class="logo">
+
+                <div class="logo-icono">
+                    🔐
+                </div>
+
+                <div class="logo-texto">
+                    SICUA
+                </div>
+
+            </div>
+
+
+            <h1>
+                Bienvenido/a a SICUA
+            </h1>
+
+
+            <p>
+
+                Sistema Inteligente de Control
+                de Acceso Universitario.
+
+                Una plataforma diseñada para
+                facilitar el control, identificación
+                y gestión del acceso a la universidad.
+
+            </p>
+
+
+            <div class="linea"></div>
+
+
+            <div class="caracteristicas">
+
+                <div class="caracteristica">
+                    🎓 Gestión universitaria
+                </div>
+
+                <div class="caracteristica">
+                    🔐 Acceso seguro
+                </div>
+
+                <div class="caracteristica">
+                    📋 Control de registros
+                </div>
+
+                <div class="caracteristica">
+                    👥 Gestión de usuarios
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             INICIO DE SESIÓN
+        ====================================== -->
+
+        <section class="formulario">
+
+            <h2>
+                Iniciar sesión
+            </h2>
+
+            <p class="subtitulo">
+
+                Ingresa a tu cuenta para continuar
+                utilizando SICUA.
+
+            </p>
+
+
+            {% if mensaje %}
+
+                <div class="mensaje">
+
+                    {{ mensaje }}
+
+                </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+
+                <label for="correo">
+
+                    Correo o usuario
+
+                </label>
+
+
+                <input
+                    type="text"
+                    id="correo"
+                    name="correo"
+                    placeholder="Ingresa tu correo o usuario"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <label for="contrasena">
+
+                    Contraseña
+
+                </label>
+
+
+                <div class="campo-con-ojo">
+
+                    <input
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        placeholder="Ingresa tu contraseña"
+                        autocomplete="current-password"
+                        required
+                    >
+
+
+                    <button
+                        type="button"
+                        class="ojo"
+                        id="boton-ojo"
+                        onclick="mostrarContrasena()"
+                        aria-label="Mostrar contraseña"
+                    >
+                        👁️
+                    </button>
+
+                </div>
+
+
+                <label for="tipo_usuario">
+
+                    Tipo de usuario
+
+                </label>
+
+
+ 
+<select
+    id="tipo_usuario"
+    name="tipo_usuario"
+    required
+>
+    <option value="" disabled selected>
+        Selecciona tu tipo de usuario
+    </option>
+
+    <option value="Estudiante">
+        Estudiante
+    </option>
+
+    <option value="Docente">
+        Docente
+    </option>
+
+    <option value="Administrador">
+        Administrador
+    </option>
+
+    <option value="Vigilante">
+        Vigilante
+    </option>
+
+    <option value="Visitante">
+    Visitante
+</option>
+
+</select>
+
+
+
+                <button
+                    class="boton"
+                    type="submit"
+                >
+
+                    Iniciar sesión
+
+                </button>
+
+
+            </form>
+
+
+            {% if evento_activo %}
+
+                <div class="evento">
+
+                    🎫 <strong>Evento activo</strong>
+
+                    <br>
+
+                    La opción de acceso para
+                    visitantes se encuentra disponible.
+
+                </div>
+
+            {% endif %}
+
+
+<a href="{{ url_for('registro') }}">
+    ¿No tienes una cuenta?
+    Crear una cuenta nueva
+</a>
+
+{% if evento_activo %}
+<div class="registro-visitante">
+    <a href="{{ url_for('visitante') }}">
+        Crear cuenta de visitante
+    </a>
+</div>
+{% endif %}
+
+
+            <div class="pie">
+
+                SICUA · Sistema Inteligente de
+                Control de Acceso Universitario
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+    <script>
+
+        function mostrarContrasena() {
+
+            const campo =
+                document.getElementById(
+                    "contrasena"
+                );
+
+            const boton =
+                document.getElementById(
+                    "boton-ojo"
+                );
+
+
+            if (
+                campo.type === "password"
+            ) {
+
+                campo.type = "text";
+
+                boton.textContent = "🙈";
+
+            } else {
+
+                campo.type = "password";
+
+                boton.textContent = "👁️";
+
+            }
+
+        }
+
+    </script>
+
+
+</body>
+
+</html>

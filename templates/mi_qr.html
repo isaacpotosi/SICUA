@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi código QR - SICUA</title>
+</head>
+<body>
+
+    <h1>Mi código QR</h1>
+
+    <h2>{{ usuario.nombre }}</h2>
+
+    <p>Presenta este código al vigilante para validar tu ingreso.</p>
+
+    <img
+        src="data:image/png;base64,{{ qr_base64 }}"
+        alt="Código QR temporal"
+        width="280"
+    >
+
+    <p>Este código tiene una vigencia de 60 segundos.</p>
+
+    <p>Si recargas esta página, se generará un código nuevo.</p>
+
+    <a href="{{ url_for('panel') }}">Volver al panel</a>
+
+</body>
+</html>

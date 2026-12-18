@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SICUA - Crear evento</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            color: #222;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           MENÚ LATERAL
+        ========================= */
+
+        .menu {
+    width: 290px;
+    background: #164674;
+    color: white;
+    padding: 20px;
+    flex-shrink: 0;
+
+    height: 100vh;
+    overflow-y: auto;
+
+    position: sticky;
+    top: 0;
+}
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .usuario-menu {
+            background: #315e88;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .usuario-menu span {
+            font-size: 15px;
+        }
+
+        .opcion {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .opcion:hover {
+            background: #315e88;
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        .cerrar {
+            display: block;
+            text-align: center;
+            background: #d63b2c;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 35px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #b92f23;
+        }
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .contenido {
+            flex: 1;
+            padding: 35px;
+            background: #e8edf2;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #123f6b;
+        }
+
+        .sistema {
+            font-size: 18px;
+            color: #555;
+        }
+
+        /* =========================
+           PANEL
+        ========================= */
+
+        .panel {
+            background: #d9dee3;
+            border: 1px solid #c1c8cf;
+            border-radius: 14px;
+            padding: 30px;
+            max-width: 900px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            color: #123f6b;
+            font-size: 30px;
+        }
+
+        .descripcion {
+            color: #4f5963;
+            font-size: 17px;
+            margin-bottom: 28px;
+        }
+
+        /* =========================
+           FORMULARIO
+        ========================= */
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            font-weight: bold;
+            color: #123f6b;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #c3cbd3;
+            border-radius: 8px;
+            background: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            border-color: #205b91;
+            box-shadow: 0 0 0 3px rgba(32, 91, 145, 0.12);
+        }
+
+        .fila {
+            display: flex;
+            gap: 20px;
+        }
+
+        .fila .campo {
+            flex: 1;
+        }
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        .mensaje {
+            background: #fcebea;
+            color: #b92f23;
+            border: 1px solid #efc0bc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        .acciones {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .boton {
+            border: none;
+            border-radius: 9px;
+            padding: 14px 24px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .guardar {
+            background: #164674;
+            color: white;
+        }
+
+        .guardar:hover {
+            background: #123b60;
+        }
+
+        .cancelar {
+            background: #f1f3f5;
+            color: #164674;
+            border: 1px solid #c7d0d8;
+        }
+
+        .cancelar:hover {
+            background: #e2e7eb;
+        }
+
+        /* =========================
+           INFORMACIÓN
+        ========================= */
+
+        .nota {
+            margin-top: 25px;
+            background: #eef2f5;
+            border-left: 4px solid #205b91;
+            padding: 15px;
+            color: #4f5963;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .contenido {
+                padding: 25px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contenido {
+                padding: 18px;
+            }
+
+            .panel {
+                padding: 22px;
+            }
+
+            .fila {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .boton {
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =========================
+         MENÚ ADMINISTRADOR
+    ========================= -->
+
+    <aside class="menu">
+
+    <div class="logo">
+        SICUA
+    </div>
+
+    <div class="subtitulo">
+        Sistema Inteligente de Control de Acceso Universitario
+    </div>
+
+    <div class="usuario-menu">
+
+        <strong>
+            {{ usuario["nombre"] }}
+        </strong>
+
+        <span>
+            Administrador
+        </span>
+
+    </div>
+
+
+    <a
+        class="opcion"
+        href="/panel"
+    >
+        🏠 Inicio
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/perfil"
+    >
+        👤 Mi perfil
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/profesional"
+    >
+        💼 Información profesional
+    </a>
+
+
+    <a
+        class="opcion activa"
+        href="/admin/evento/crear"
+    >
+        📅 Crear evento
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/admin/usuarios"
+    >
+        👥 Administrar usuarios
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/control-administrador"
+    >
+        📷 Control de acceso
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/historial"
+    >
+        📋 Historial general
+    </a>
+
+
+    <a
+        class="opcion"
+        href="/configuracion"
+    >
+        ⚙️ Configuración
+    </a>
+
+
+    <a
+        class="cerrar"
+        href="/logout"
+    >
+        ↪ Cerrar sesión
+    </a>
+
+</aside>
+
+
+    <!-- =========================
+         CONTENIDO PRINCIPAL
+    ========================= -->
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Crear evento
+            </h1>
+
+            <div class="sistema">
+                Sistema SICUA
+            </div>
+
+        </div>
+
+
+        
+<section class="panel">
+
+    {% if evento %}
+        <h2>Editar evento</h2>
+
+        <p class="descripcion">
+            Modifica la información del evento seleccionado.
+        </p>
+    {% else %}
+        <h2>Crear evento</h2>
+
+        <p class="descripcion">
+            Configura un nuevo evento para el registro
+            y acceso de visitantes.
+        </p>
+    {% endif %}
+
+    {% if mensaje %}
+        <div class="mensaje">
+            {{ mensaje }}
+        </div>
+    {% endif %}
+
+    <form
+        method="POST"
+        action="{% if evento %}{{ url_for('editar_evento', evento_id=evento['id']) }}{% else %}{{ url_for('crear_evento') }}{% endif %}"
+    >
+
+        <div class="campo">
+            <label for="nombre">Nombre del evento</label>
+
+            <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ejemplo: Jornada de integración universitaria"
+                value="{{ evento['nombre'] if evento else '' }}"
+                required
+            >
+        </div>
+
+        <div class="campo">
+            <label for="fecha">Fecha del evento</label>
+
+            <input
+                type="date"
+                id="fecha"
+                name="fecha"
+                value="{{ evento['fecha'] if evento else '' }}"
+                required
+            >
+        </div>
+
+        <div class="fila">
+
+            <div class="campo">
+                <label for="hora_inicio">Hora de inicio</label>
+
+                <input
+                    type="time"
+                    id="hora_inicio"
+                    name="hora_inicio"
+                    value="{{ evento['hora_inicio'] if evento and evento['hora_inicio'] else '' }}"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="hora_fin">Hora de finalización</label>
+
+                <input
+                    type="time"
+                    id="hora_fin"
+                    name="hora_fin"
+                    value="{{ evento['hora_fin'] if evento and evento['hora_fin'] else '' }}"
+                >
+            </div>
+
+        </div>
+
+        <div class="campo">
+            <label for="cupo">Cupo máximo de visitantes</label>
+
+            <input
+                type="number"
+                id="cupo"
+                name="cupo"
+                min="1"
+                value="{{ evento['cupo'] if evento else 80 }}"
+                required
+            >
+        </div>
+
+        <div class="acciones">
+
+            <button
+                type="submit"
+                class="boton guardar"
+            >
+                {% if evento %}
+                    💾 Guardar cambios
+                {% else %}
+                    💾 Crear evento
+                {% endif %}
+            </button>
+
+            {% if evento %}
+                <a
+                    href="{{ url_for('crear_evento') }}"
+                    class="boton cancelar"
+                >
+                    Cancelar edición
+                </a>
+            {% endif %}
+
+        </div>
+
+    </form>
+
+    <div style="margin-top: 40px;">
+
+        <h2>Eventos registrados</h2>
+
+        <p class="descripcion">
+            Aquí puedes consultar y administrar cada evento
+            de manera independiente.
+        </p>
+
+        {% if eventos %}
+
+            {% for item in eventos %}
+
+ 
+
+<div
+    style="
+        position: relative;
+        background: #eef2f5;
+        border: 1px solid #c7d0d8;
+        border-radius: 10px;
+        padding: 20px;
+        padding-top: 45px;
+        margin-bottom: 18px;
+    "
+>
+
+    <form
+        method="POST"
+        action="{{ url_for('eliminar_evento', evento_id=item['id']) }}"
+        onsubmit="return confirm('¿Estás seguro de que deseas eliminar este evento?');"
+        style="
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            margin: 0;
+        "
+    >
+
+        <button
+            type="submit"
+            title="Eliminar evento"
+            style="
+                width: 32px;
+                height: 32px;
+                border: none;
+                border-radius: 7px;
+                background: #d63b2c;
+                color: white;
+                font-size: 23px;
+                font-weight: bold;
+                cursor: pointer;
+                line-height: 1;
+            "
+        >
+            ×
+        </button>
+
+    </form>
+
+
+
+                    <h3 style="color: #123f6b; margin-top: 0;">
+                        {{ item['nombre'] }}
+                    </h3>
+
+                    <p>
+                        <strong>Fecha:</strong>
+                        {{ item['fecha'] }}
+                    </p>
+
+                    <p>
+                        <strong>Horario:</strong>
+                        {{ item['hora_inicio'] or 'No definido' }}
+                        -
+                        {{ item['hora_fin'] or 'No definido' }}
+                    </p>
+
+                    <p>
+                        <strong>Cupo:</strong>
+                        {{ item['cupo'] }} visitantes
+                    </p>
+
+                    <p>
+                        <strong>Estado:</strong>
+
+                        {% if item['estado'] == 'Activo' %}
+                            <span style="color: #24752a; font-weight: bold;">
+                                🟢 Activo
+                            </span>
+                        {% elif item['estado'] == 'Finalizado' %}
+                            <span style="color: #777; font-weight: bold;">
+                                ⚫ Finalizado
+                            </span>
+                        {% else %}
+                            <span style="color: #a12b24; font-weight: bold;">
+                                🔴 Inactivo
+                            </span>
+                        {% endif %}
+                    </p>
+
+                    <div class="acciones">
+
+                        <a
+                            href="{{ url_for('editar_evento', evento_id=item['id']) }}"
+                            class="boton guardar"
+                        >
+                            ✏️ Editar
+                        </a>
+
+                        {% if item['estado'] == 'Activo' %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('desactivar_evento', evento_id=item['id']) }}"
+                            >
+                                <button
+                                    type="submit"
+                                    class="boton cancelar"
+                                >
+                                    🔴 Desactivar
+                                </button>
+                            </form>
+
+                        {% elif item['estado'] == 'Inactivo' %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('activar_evento', evento_id=item['id']) }}"
+                            >
+                                <button
+                                    type="submit"
+                                    class="boton guardar"
+                                >
+                                    🟢 Activar
+                                </button>
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>
+                Todavía no hay eventos registrados.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

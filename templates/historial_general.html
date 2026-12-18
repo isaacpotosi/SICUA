@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SICUA - Historial general</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #172b43;
+        }
+
+        .contenedor { display: flex; min-height: 100vh; }
+
+        .menu {
+            width: 285px;
+            flex-shrink: 0;
+            padding: 25px 18px;
+            color: white;
+            background: linear-gradient(180deg,#071d35 0%,#0b3158 55%,#164674 100%);
+            box-shadow: 5px 0 22px rgba(7,29,53,.18);
+        }
+
+        .marca {
+            padding: 5px 10px 25px;
+            border-bottom: 1px solid rgba(255,255,255,.13);
+            margin-bottom: 20px;
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+
+        .logo-icono {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: rgba(255,255,255,.12);
+            font-size: 24px;
+        }
+
+        .logo-texto { font-size: 30px; font-weight: 800; letter-spacing: 1px; }
+
+        .subtitulo {
+            margin-top: 10px;
+            color: #cbdbea;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .usuario-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 5px 22px;
+            padding: 15px;
+            border-radius: 14px;
+            background: rgba(255,255,255,.10);
+            border: 1px solid rgba(255,255,255,.10);
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #dceaf7;
+            color: #0b3158;
+            font-size: 20px;
+        }
+
+        .usuario-datos { min-width: 0; }
+
+        .usuario-datos strong {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .usuario-datos span {
+            display: block;
+            margin-top: 4px;
+            color: #bcd0e3;
+            font-size: 12px;
+        }
+
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 7px;
+            padding: 13px 14px;
+            border-radius: 11px;
+            color: #e7f0f8;
+            text-decoration: none;
+            font-size: 15px;
+            transition: .2s;
+        }
+
+        .opcion:hover { background: rgba(255,255,255,.10); }
+
+        .opcion.activa {
+            background: white;
+            color: #0b3158;
+            font-weight: 700;
+        }
+
+        .separador {
+            height: 1px;
+            margin: 18px 8px;
+            background: rgba(255,255,255,.12);
+        }
+
+        .cerrar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+            padding: 13px;
+            border-radius: 11px;
+            background: #b83232;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 38px;
+        }
+
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 { margin: 0; color: #0b3158; font-size: 34px; }
+
+        .sistema {
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #dce8f3;
+            color: #164674;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .bienvenida {
+            margin-bottom: 22px;
+            padding: 27px 30px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(135deg,#071d35,#164674);
+            box-shadow: 0 12px 28px rgba(7,29,53,.18);
+        }
+
+        .bienvenida h2 { margin: 0 0 9px; font-size: 25px; }
+        .bienvenida p { margin: 0; color: #dce9f6; font-size: 14px; line-height: 1.6; }
+
+        .panel-tabla {
+            padding: 25px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #dbe4ec;
+            box-shadow: 0 8px 24px rgba(17,44,70,.07);
+        }
+
+        .barra-tabla {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .barra-tabla h2 { margin: 0; color: #0b3158; font-size: 21px; }
+
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: end;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding: 18px;
+            background: #f4f7fb;
+            border: 1px solid #e0e8f0;
+            border-radius: 12px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .campo label { color: #40546a; font-size: 13px; font-weight: bold; }
+
+        .campo input, .campo select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd7e2;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+        }
+
+        .boton {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #0b3158;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton:hover { background: #164674; }
+
+        .limpiar {
+            padding: 12px 18px;
+            border-radius: 8px;
+            background: #e5edf5;
+            color: #0b3158;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .tabla-contenedor { width: 100%; overflow-x: auto; }
+
+        table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        thead { background: #0b3158; color: white; }
+
+        th {
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e8edf2;
+            color: #40546a;
+            font-size: 13px;
+        }
+
+        tbody tr:hover { background: #f4f8fc; }
+
+        .estado {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e0f5e8;
+            color: #168044;
+        }
+
+        .denegado { background: #fee2e2; color: #991b1b; }
+
+        .vacio { padding: 35px; text-align: center; color: #718096; }
+
+        .contador { margin-top: 18px; color: #718096; font-size: 13px; }
+
+
+
+.busqueda-contenedor {
+    display: flex;
+    align-items: center;
+    width: 360px;
+    max-width: 100%;
+    border: 1px solid #cbd7e2;
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+}
+
+.icono-busqueda {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 44px;
+    flex-shrink: 0;
+    background: #0b3158;
+    color: white;
+    font-size: 19px;
+}
+
+.busqueda {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+
+        @media(max-width:850px) {
+            .contenedor { flex-direction: column; }
+            .menu { width: 100%; }
+            .contenido { padding: 25px; }
+            .encabezado { align-items: flex-start; flex-direction: column; }
+        }
+
+        @media(max-width:600px) {
+            .contenido { padding: 18px; }
+            .panel-tabla { padding: 16px; }
+        }
+    </style>
+</head>
+
+
+<script>
+function buscarRegistros() {
+    const texto = document.getElementById("buscar").value.toLowerCase();
+    const filas = document.querySelectorAll("table tbody tr");
+
+    filas.forEach(function(fila) {
+        const contenido = fila.textContent.toLowerCase();
+        fila.style.display = contenido.includes(texto) ? "" : "none";
+    });
+}
+</script>
+
+
+<body>
+<div class="contenedor">
+
+    <aside class="menu">
+        <div class="marca">
+            <div class="logo">
+                <div class="logo-icono">🔐</div>
+                <div class="logo-texto">SICUA</div>
+            </div>
+            <div class="subtitulo">
+                Sistema Inteligente de<br>
+                Control de Acceso Universitario
+            </div>
+        </div>
+
+        <div class="usuario-menu">
+            <div class="avatar">👤</div>
+            <div class="usuario-datos">
+                <strong>{{ usuario["nombre"] }}</strong>
+                <span>{{ usuario["tipo_usuario"] }}</span>
+            </div>
+        </div>
+
+        <a class="opcion" href="/panel">🏠 <span>Inicio</span></a>
+        <a class="opcion" href="/perfil">👤 <span>Mi perfil</span></a>
+
+        {% if usuario["tipo_usuario"]|trim|lower == "administrador" %}
+            <div class="separador"></div>
+            <a class="opcion" href="/profesional">💼 <span>Información profesional</span></a>
+            <a class="opcion" href="/admin/evento/crear">📅 <span>Crear evento</span></a>
+            <a class="opcion" href="/admin/usuarios">👥 <span>Administrar usuarios</span></a>
+            <a class="opcion" href="/control-administrador">📷 <span>Control de acceso</span></a>
+            <a class="opcion activa" href="/historial">📋 <span>Historial general</span></a>
+            <a class="opcion" href="/configuracion">⚙️ <span>Configuración</span></a>
+        {% endif %}
+
+        <a class="cerrar" href="/logout">🚪 Cerrar sesión</a>
+    </aside>
+
+    <main class="contenido">
+
+        <div class="encabezado">
+            <h1>Historial general</h1>
+            <div class="sistema">SICUA · Administración</div>
+        </div>
+
+        <section class="bienvenida">
+            <h2>Registro general de accesos</h2>
+            <p>
+                Consulta los registros de ingreso de los usuarios
+                de la institución y utiliza los filtros para encontrar
+                movimientos específicos.
+            </p>
+        </section>
+
+        <section class="panel-tabla">
+
+           
+
+<div class="busqueda-contenedor">
+    <span class="icono-busqueda">🔍</span>
+
+    <input
+        type="text"
+        id="buscar"
+        class="busqueda"
+        placeholder="Buscar nombre, documento, correo o código..."
+        onkeyup="buscarRegistros()"
+    >
+</div>
+
+
+
+            <form method="GET" action="{{ url_for('historial_general') }}" class="filtros">
+
+                <div class="campo">
+                    <label for="fecha">Fecha</label>
+                    <input
+                        type="date"
+                        id="fecha"
+                        name="fecha"
+                        value="{{ filtros.fecha }}"
+                    >
+                </div>
+
+                <div class="campo">
+                    <label for="tipo_usuario">Tipo de usuario</label>
+                    <select id="tipo_usuario" name="tipo_usuario">
+                        <option value="">Todos</option>
+                        <option value="Estudiante" {% if filtros.tipo_usuario == 'Estudiante' %}selected{% endif %}>Estudiante</option>
+                        <option value="Docente" {% if filtros.tipo_usuario == 'Docente' %}selected{% endif %}>Docente</option>
+                        <option value="Administrador" {% if filtros.tipo_usuario == 'Administrador' %}selected{% endif %}>Administrador</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="estado">Estado</label>
+                    <select id="estado" name="estado">
+                        <option value="">Todos</option>
+                        <option value="Permitido" {% if filtros.estado == 'Permitido' %}selected{% endif %}>Permitido</option>
+                        <option value="Denegado" {% if filtros.estado == 'Denegado' %}selected{% endif %}>Denegado</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="boton">Aplicar filtros</button>
+                <a href="{{ url_for('historial_general') }}" class="limpiar">Limpiar</a>
+
+            </form>
+
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Documento</th>
+                            <th>Correo</th>
+                            <th>Tipo de usuario</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Estado</th>
+                            <th>Vigilante</th>
+                            <th>Código de acceso</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for registro in historial %}
+                        <tr>
+                            <td>{{ registro.nombre_usuario or 'No disponible' }}</td>
+                            <td>{{ registro.documento or 'No disponible' }}</td>
+                            <td>{{ registro.correo or 'No disponible' }}</td>
+                            <td>{{ registro.tipo_usuario or 'No disponible' }}</td>
+                            <td>{{ registro.fecha or 'No disponible' }}</td>
+                            <td>{{ registro.hora or 'No disponible' }}</td>
+                            <td>
+                                {% if registro.estado == 'Permitido' %}
+                                    <span class="estado">Permitido</span>
+                                {% else %}
+                                    <span class="estado denegado">{{ registro.estado or 'Sin estado' }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ registro.nombre_vigilante or 'No disponible' }}</td>
+                            <td>{{ registro.codigo_acceso or 'No disponible' }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="vacio">No hay registros que coincidan con los filtros.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="contador">
+                Total de registros encontrados: {{ historial|length }}
+            </div>
+
+        </section>
+    </main>
+</div>
+</body>
+</html>

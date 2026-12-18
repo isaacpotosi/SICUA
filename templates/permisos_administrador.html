@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permisos de administradores | SICUA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            color: #243047;
+        }
+
+        .contenedor {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .encabezado {
+            background: #172554;
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 8px;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.06);
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd3df;
+            border-radius: 7px;
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        .modulo {
+            border: 1px solid #e1e6ef;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            overflow: hidden;
+        }
+
+        .modulo h3 {
+            margin: 0;
+            padding: 15px;
+            background: #eef2ff;
+            color: #172554;
+        }
+
+        .permiso {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 16px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .permiso input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .boton {
+            border: none;
+            padding: 13px 22px;
+            border-radius: 7px;
+            background: #1d4ed8;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .boton:hover {
+            background: #1e40af;
+        }
+
+        .mensaje {
+            padding: 13px;
+            border-radius: 7px;
+            background: #dcfce7;
+            color: #166534;
+            margin-bottom: 18px;
+        }
+
+        .aviso {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .volver {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: #1d4ed8;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            .panel {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <a class="volver" href="{{ url_for('panel') }}">
+        ← Volver al panel
+    </a>
+
+    <div class="encabezado">
+        <h1>Gestión de permisos</h1>
+        <p>Administración de accesos de los administradores secundarios de SICUA.</p>
+    </div>
+
+    <div class="panel">
+
+        <h2>Seleccionar administrador</h2>
+
+        <form method="GET" action="{{ url_for('administrar_permisos') }}">
+
+            <label for="administrador_id">
+                Administrador secundario
+            </label>
+
+            <select
+                name="administrador_id"
+                id="administrador_id"
+                required
+                onchange="this.form.submit()"
+            >
+                <option value="">Selecciona un administrador</option>
+
+                {% for admin in administradores %}
+                    <option
+                        value="{{ admin.id }}"
+                        {% if administrador_id == admin.id %}selected{% endif %}
+                    >
+                        {{ admin.nombre }} - {{ admin.correo }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+        </form>
+
+        {% if not administradores %}
+            <p class="aviso">
+                No hay administradores secundarios registrados.
+            </p>
+        {% endif %}
+
+    </div>
+
+    {% if administrador_id %}
+
+        <div class="panel">
+
+            <h2>Permisos disponibles</h2>
+
+            <p>
+                Marca las acciones que podrá realizar este administrador.
+            </p>
+
+            {% if mensaje %}
+                <div class="mensaje">
+                    {{ mensaje }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('administrar_permisos') }}">
+
+                <input
+                    type="hidden"
+                    name="administrador_id"
+                    value="{{ administrador_id }}"
+                >
+
+                {% for modulo, datos in modulos.items() %}
+
+                    <div class="modulo">
+
+                        <h3>{{ datos.nombre }}</h3>
+
+                        {% for accion, descripcion in datos.acciones.items() %}
+
+                            <label class="permiso">
+
+                                <input
+                                    type="checkbox"
+                                    name="{{ modulo }}_{{ accion }}"
+                                    value="1"
+                                    {% if permisos.get(modulo, {}).get(accion, false) %}
+                                        checked
+                                    {% endif %}
+                                >
+
+                                <span>{{ descripcion }}</span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <button type="submit" class="boton">
+                    Guardar permisos
+                </button>
+
+            </form>
+
+            <p class="aviso">
+                El administrador principal conserva todos sus permisos.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

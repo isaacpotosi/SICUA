@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SICUA - Administración</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            color: #222;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .menu {
+            width: 290px;
+            background: #164674;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .usuario-menu {
+            background: #315e88;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .usuario-menu span {
+            font-size: 15px;
+        }
+
+        .opcion {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .opcion:hover {
+            background: #315e88;
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        .cerrar {
+            display: block;
+            text-align: center;
+            background: #d63b2c;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 35px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #b92f23;
+        }
+
+        .contenido {
+            flex: 1;
+            padding: 35px;
+            background: #e8edf2;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #123f6b;
+        }
+
+        .sistema {
+            font-size: 18px;
+            color: #555;
+        }
+
+        .bienvenida {
+            background: #205b91;
+            color: white;
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 25px;
+        }
+
+        .bienvenida h2 {
+            margin: 0 0 10px;
+            font-size: 31px;
+        }
+
+        .bienvenida p {
+            margin: 0;
+            font-size: 17px;
+            line-height: 1.5;
+        }
+
+        .evento {
+            background: #d9dee3;
+            border: 1px solid #c1c8cf;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+        }
+
+        .evento h2 {
+            margin-top: 0;
+            color: #123f6b;
+            font-size: 30px;
+        }
+
+        .datos-evento {
+            background: white;
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .dato {
+            display: flex;
+            padding: 12px 0;
+            border-bottom: 1px solid #e1e5e8;
+            font-size: 17px;
+        }
+
+        .dato:last-child {
+            border-bottom: none;
+        }
+
+        .dato strong {
+            width: 180px;
+            color: #123f6b;
+        }
+
+        .estado {
+            font-weight: bold;
+        }
+
+        .estado.inactivo {
+            color: #d63b2c;
+        }
+
+        .estado.activo {
+            color: #159447;
+        }
+
+        .estado.finalizado {
+            color: #777;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            display: inline-block;
+            border: none;
+            border-radius: 9px;
+            padding: 15px 24px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .crear {
+            background: #164674;
+            color: white;
+        }
+
+        .crear:hover {
+            background: #123b60;
+        }
+
+        .activar {
+            background: #159447;
+            color: white;
+        }
+
+        .activar:hover {
+            background: #117c3b;
+        }
+
+        .desactivar {
+            background: #d63b2c;
+            color: white;
+        }
+
+        .desactivar:hover {
+            background: #b92f23;
+        }
+
+        .sin-evento {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            color: #555;
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        .mensaje-evento {
+            background: #eef5fa;
+            border: 1px solid #c8d9e8;
+            color: #315e88;
+            border-radius: 9px;
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        @media (max-width: 850px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .contenido {
+                padding: 25px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contenido {
+                padding: 18px;
+            }
+
+            .dato {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .dato strong {
+                width: auto;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .boton {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <aside class="menu">
+
+        <div class="logo">
+            SICUA
+        </div>
+
+        <div class="subtitulo">
+            Sistema Inteligente de Control de Acceso Universitario
+        </div>
+
+        <div class="usuario-menu">
+
+            <strong>
+                {{ usuario["nombre"] }}
+            </strong>
+
+            <span>
+                Administrador
+            </span>
+
+        </div>
+
+        <a
+            class="opcion activa"
+            href="/admin"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="#"
+        >
+            👥 Usuarios
+        </a>
+
+        <a
+            class="opcion"
+            href="/admin/evento/crear"
+        >
+            📅 Evento
+        </a>
+
+        <a
+            class="opcion"
+            href="#"
+        >
+            🚪 Control de accesos
+        </a>
+
+        <a
+            class="opcion"
+            href="#"
+        >
+            📋 Historial
+        </a>
+
+        <a
+            class="opcion"
+            href="#"
+        >
+            ⚙️ Configuración
+        </a>
+
+        <a
+            class="cerrar"
+            href="/logout"
+        >
+            ↪ Cerrar sesión
+        </a>
+
+    </aside>
+
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Administración
+            </h1>
+
+            <div class="sistema">
+                Sistema SICUA
+            </div>
+
+        </div>
+
+
+        <section class="bienvenida">
+
+            <h2>
+                Panel administrativo
+            </h2>
+
+            <p>
+                Desde aquí puedes administrar el evento
+                y controlar el acceso de visitantes.
+            </p>
+
+        </section>
+
+
+        <section class="evento">
+
+            <h2>
+                Evento SICUA
+            </h2>
+
+
+            {% if evento %}
+
+                <div class="mensaje-evento">
+
+                    Ya existe un evento configurado.
+                    Puedes modificar sus datos desde
+                    <strong>Crear evento</strong>.
+
+                </div>
+
+
+                <div class="datos-evento">
+
+                    <div class="dato">
+
+                        <strong>
+                            Nombre:
+                        </strong>
+
+                        <span>
+                            {{ evento["nombre"] }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="dato">
+
+                        <strong>
+                            Fecha:
+                        </strong>
+
+                        <span>
+                            {{ evento["fecha"] }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="dato">
+
+                        <strong>
+                            Horario:
+                        </strong>
+
+                        <span>
+                            {{ evento["hora_inicio"] }}
+                            -
+                            {{ evento["hora_fin"] }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="dato">
+
+                        <strong>
+                            Cupo:
+                        </strong>
+
+                        <span>
+                            {{ evento["cupo"] }}
+                            visitantes
+                        </span>
+
+                    </div>
+
+
+                    <div class="dato">
+
+                        <strong>
+                            Estado:
+                        </strong>
+
+                        {% if evento["estado"] == "Activo" %}
+
+                            <span class="estado activo">
+                                ● Activo
+                            </span>
+
+                        {% elif evento["estado"] == "Finalizado" %}
+
+                            <span class="estado finalizado">
+                                ● Finalizado
+                            </span>
+
+                        {% else %}
+
+                            <span class="estado inactivo">
+                                ● Inactivo
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <div class="acciones">
+
+                    <a
+                        href="/admin/evento/crear"
+                        class="boton crear"
+                    >
+                        📅 Crear / configurar evento
+                    </a>
+
+
+                    {% if evento["estado"] != "Activo" %}
+
+                        <form
+                            method="POST"
+                            action="/admin/evento/activar"
+                        >
+
+                            <button
+                                type="submit"
+                                class="boton activar"
+                            >
+                                🟢 Activar acceso de visitantes
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+
+                    {% if evento["estado"] == "Activo" %}
+
+                        <form
+                            method="POST"
+                            action="/admin/evento/desactivar"
+                        >
+
+                            <button
+                                type="submit"
+                                class="boton desactivar"
+                            >
+                                🔴 Desactivar acceso de visitantes
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+
+            {% else %}
+
+                <div class="sin-evento">
+
+                    No hay ningún evento configurado.
+
+                </div>
+
+
+                <div class="acciones">
+
+                    <a
+                        href="/admin/evento/crear"
+                        class="boton crear"
+                    >
+                        📅 Crear evento
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

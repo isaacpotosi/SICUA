@@ -1,0 +1,530 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SICUA - Solicitudes de administrador</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #172b43;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL SICUA */
+        .menu {
+            width: 235px;
+            flex-shrink: 0;
+            padding: 25px 12px;
+            color: white;
+            background: linear-gradient(
+                180deg,
+                #071d35 0%,
+                #0b3158 55%,
+                #164674 100%
+            );
+            box-shadow: 5px 0 22px rgba(7, 29, 53, 0.18);
+        }
+
+        .marca {
+            padding: 5px 7px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.13);
+            margin-bottom: 18px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icono {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.12);
+            font-size: 22px;
+        }
+
+        .logo-texto {
+            font-size: 27px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            margin-top: 9px;
+            color: #cbdbea;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        /* PERFIL */
+        .usuario-menu {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 3px 19px;
+            padding: 12px;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #dceaf7;
+            color: #0b3158;
+            font-size: 19px;
+        }
+
+        .usuario-datos {
+            min-width: 0;
+        }
+
+        .usuario-datos strong {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .usuario-datos span {
+            display: block;
+            margin-top: 4px;
+            color: #d3e1ee;
+            font-size: 10px;
+        }
+
+        /* OPCIONES */
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 10px;
+            margin-bottom: 5px;
+            border-radius: 9px;
+            color: white;
+            text-decoration: none;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .opcion:hover {
+            background: rgba(255,255,255,0.13);
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #0b3158;
+            font-weight: bold;
+        }
+
+        .separador {
+            height: 1px;
+            margin: 15px 5px;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .cerrar {
+            display: block;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 9px;
+            background: #bd3030;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #a92323;
+        }
+
+        /* CONTENIDO */
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 28px 30px;
+        }
+
+        .titulo {
+            margin: 0 0 22px;
+            color: #0b3158;
+            font-size: 25px;
+        }
+
+        .bienvenida {
+            padding: 22px 27px;
+            margin-bottom: 24px;
+            border-radius: 15px;
+            color: white;
+            background: linear-gradient(
+                110deg,
+                #071d35,
+                #164674
+            );
+            box-shadow: 0 5px 15px rgba(7,29,53,0.12);
+        }
+
+        .bienvenida h2 {
+            margin: 0 0 8px;
+            font-size: 20px;
+        }
+
+        .bienvenida p {
+            margin: 0;
+            color: #e2edf7;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .seccion-titulo {
+            margin: 0 0 16px;
+            color: #0b3158;
+            font-size: 18px;
+        }
+
+        /* TARJETAS */
+        .solicitud {
+            padding: 22px;
+            margin-bottom: 17px;
+            border-radius: 14px;
+            background: white;
+            border: 1px solid #e1e8ef;
+            box-shadow: 0 4px 14px rgba(20,45,70,0.06);
+        }
+
+        .solicitud h3 {
+            margin: 0 0 16px;
+            color: #0b3158;
+            font-size: 17px;
+        }
+
+        .datos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .dato {
+            padding: 12px;
+            border-radius: 9px;
+            background: #f3f7fb;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .dato strong {
+            display: block;
+            margin-bottom: 4px;
+            color: #0b3158;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 5px 11px;
+            border-radius: 20px;
+            background: #fff2d5;
+            color: #936000;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .acciones {
+            display: flex;
+            gap: 11px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .acciones form {
+            margin: 0;
+        }
+
+        button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            transition: 0.2s;
+        }
+
+        .aprobar {
+            background: #198754;
+        }
+
+        .aprobar:hover {
+            background: #146c43;
+        }
+
+        .rechazar {
+            background: #dc3545;
+        }
+
+        .rechazar:hover {
+            background: #b02a37;
+        }
+
+        /* SIN SOLICITUDES */
+        .vacio {
+            padding: 45px 20px;
+            border-radius: 14px;
+            background: white;
+            border: 1px solid #e1e8ef;
+            box-shadow: 0 4px 14px rgba(20,45,70,0.06);
+            text-align: center;
+        }
+
+        .vacio-icono {
+            margin-bottom: 12px;
+            font-size: 38px;
+        }
+
+        .vacio h3 {
+            margin: 0 0 9px;
+            color: #0b3158;
+        }
+
+        .vacio p {
+            margin: 0;
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 760px) {
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+                padding: 16px;
+            }
+
+            .contenido {
+                padding: 22px 15px;
+            }
+
+            .datos {
+                grid-template-columns: 1fr;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .acciones form,
+            .acciones button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu">
+
+        <div class="marca">
+            <div class="logo">
+                <div class="logo-icono">🔐</div>
+                <div class="logo-texto">SICUA</div>
+            </div>
+
+            <div class="subtitulo">
+                Sistema Inteligente de Control de Acceso Universitario
+            </div>
+        </div>
+
+        <div class="usuario-menu">
+            <div class="avatar">👤</div>
+
+            <div class="usuario-datos">
+                <strong>{{ session["usuario"]["nombre"] }}</strong>
+                <span>{{ session["usuario"]["tipo_usuario"] }}</span>
+            </div>
+        </div>
+
+        <a class="opcion" href="{{ url_for('panel') }}">
+            🏠 <span>Inicio</span>
+        </a>
+
+        <a class="opcion" href="/perfil">
+            👤 <span>Mi perfil</span>
+        </a>
+
+        <div class="separador"></div>
+
+        <a class="opcion" href="/profesional">
+            💼 <span>Información profesional</span>
+        </a>
+
+        <a class="opcion" href="/admin/evento/crear">
+            📅 <span>Crear evento</span>
+        </a>
+
+        <a class="opcion" href="/admin/usuarios">
+            👥 <span>Administrar usuarios</span>
+        </a>
+
+        <a class="opcion activa"
+           href="{{ url_for('solicitudes_administrador') }}">
+            👑 <span>Solicitudes de administrador</span>
+        </a>
+
+        <a class="opcion" href="/control-administrador">
+            📷 <span>Control de acceso</span>
+        </a>
+
+        <a class="opcion" href="/historial">
+            📋 <span>Historial general</span>
+        </a>
+
+        <a class="opcion" href="/configuracion">
+            ⚙️ <span>Configuración</span>
+        </a>
+
+        <a class="cerrar" href="/logout">
+            ↪ Cerrar sesión
+        </a>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <h1 class="titulo">Solicitudes de administrador</h1>
+
+        <div class="bienvenida">
+            <h2>Gestión de solicitudes</h2>
+            <p>
+                Desde este espacio puedes revisar las solicitudes
+                de los usuarios y decidir si deseas aprobarlas o rechazarlas.
+            </p>
+        </div>
+
+        <h2 class="seccion-titulo">Solicitudes pendientes</h2>
+
+        {% if solicitudes %}
+
+            {% for solicitud in solicitudes %}
+
+                <div class="solicitud">
+
+                    <h3>👤 Solicitud de {{ solicitud.nombre }}</h3>
+
+                    <div class="datos">
+
+                        <div class="dato">
+                            <strong>Nombre completo</strong>
+                            {{ solicitud.nombre }}
+                        </div>
+
+                        <div class="dato">
+                            <strong>Correo electrónico</strong>
+                            {{ solicitud.correo or 'No registrado' }}
+                        </div>
+
+                        <div class="dato">
+                            <strong>Documento</strong>
+                            {{ solicitud.documento or 'No registrado' }}
+                        </div>
+
+                        <div class="dato">
+                            <strong>Estado</strong>
+                            <span class="estado">
+                                {{ solicitud.estado }}
+                            </span>
+                        </div>
+
+                        <div class="dato">
+                            <strong>Fecha de solicitud</strong>
+                            {{ solicitud.solicitado_en }}
+                        </div>
+
+                    </div>
+
+                    <div class="acciones">
+
+                        <form method="POST"
+                              action="{{ url_for('dar_administrador', usuario_id=solicitud.usuario_id) }}"
+                              onsubmit="return confirm('¿Estás seguro de aprobar esta solicitud?');">
+
+                            <button type="submit" class="aprobar">
+                                ✓ Aprobar solicitud
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('rechazar_solicitud_administrador', solicitud_id=solicitud.id) }}"
+                              onsubmit="return confirm('¿Estás seguro de rechazar esta solicitud?');">
+
+                            <button type="submit" class="rechazar">
+                                ✕ Rechazar solicitud
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="vacio">
+
+                <div class="vacio-icono">📋</div>
+
+                <h3>No hay solicitudes pendientes</h3>
+
+                <p>
+                    Cuando un usuario solicite convertirse en administrador,
+                    su solicitud aparecerá aquí para que puedas revisarla.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>

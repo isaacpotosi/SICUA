@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Mis accesos · SICUA
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7f9;
+            color: #1f2933;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .menu {
+            width: 270px;
+            min-height: 100vh;
+            background: #164674;
+            color: white;
+            padding: 28px 18px;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            font-size: 12px;
+            line-height: 1.4;
+            opacity: 0.85;
+            margin-bottom: 28px;
+        }
+
+        .usuario-menu {
+            text-align: center;
+            padding: 15px 10px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .usuario-menu span {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .opcion,
+        .cerrar {
+            display: block;
+            text-decoration: none;
+            color: white;
+            padding: 13px 15px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .opcion:hover,
+        .opcion.activa {
+            background: rgba(255, 255, 255, 0.14);
+        }
+
+        .cerrar {
+            margin-top: 25px;
+            background: rgba(180, 40, 40, 0.25);
+        }
+
+        .contenido {
+            flex: 1;
+            padding: 45px;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .sistema {
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .descripcion {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .tabla-contenedor {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #f8fafc;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        td {
+            font-size: 14px;
+        }
+
+        .estado {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .permitido {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .denegado {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .sin-registros {
+            text-align: center;
+            padding: 35px 20px;
+            color: #64748b;
+        }
+
+        @media (max-width: 800px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+                min-height: auto;
+                position: static;
+            }
+
+            .contenido {
+                padding: 25px 18px;
+            }
+
+            .encabezado {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+        /* =========================
+   COLORES OFICIALES SICUA
+========================= */
+
+.sidebar {
+    background: linear-gradient(
+        180deg,
+        #082b4d 0%,
+        #124d7d 100%
+    ) !important;
+}
+
+.usuario-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.opcion:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.opcion.activa {
+    background: white !important;
+    color: #123b63 !important;
+}
+
+.cerrar {
+    background: #c53232 !important;
+}
+
+.cerrar:hover {
+    background: #aa2929 !important;
+}
+/* =========================
+   COLORES OFICIALES SICUA
+========================= */
+
+.sidebar {
+    background: linear-gradient(
+        180deg,
+        #082b4d 0%,
+        #124d7d 100%
+    ) !important;
+}
+
+.usuario-card {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.opcion:hover {
+    background: rgba(255, 255, 255, 0.10) !important;
+}
+
+.opcion.activa {
+    background: white !important;
+    color: #123b63 !important;
+}
+
+.cerrar {
+    background: #c53232 !important;
+}
+
+.cerrar:hover {
+    background: #aa2929 !important;
+}
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="contenedor">
+
+
+    <!-- ==================================================
+         MENÚ
+    ================================================== -->
+
+    <aside class="menu">
+
+        <div class="logo">
+            SICUA
+        </div>
+
+        <div class="subtitulo">
+            Sistema Inteligente de Control de Acceso Universitario
+        </div>
+
+
+        <div class="usuario-menu">
+
+            <strong>
+                {{ usuario["nombre"] }}
+            </strong>
+
+            <span>
+                {{ usuario["tipo_usuario"] }}
+            </span>
+
+        </div>
+
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+
+        {% if usuario["tipo_usuario"]|trim|lower == "docente" %}
+
+            <a
+                class="opcion"
+                href="/profesional"
+            >
+                💼 Información profesional
+            </a>
+
+        {% else %}
+
+            <a
+                class="opcion"
+                href="/academica"
+            >
+                🎓 Información académica
+            </a>
+
+        {% endif %}
+
+
+        <a
+            class="opcion activa"
+            href="/mis-accesos"
+        >
+            📋 Mis accesos
+        </a>
+
+
+        <a
+            class="opcion"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+        <a
+            class="cerrar"
+            href="/logout"
+        >
+            ↪ Cerrar sesión
+        </a>
+
+    </aside>
+
+
+    <!-- ==================================================
+         CONTENIDO
+    ================================================== -->
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Mis accesos
+            </h1>
+
+            <div class="sistema">
+                SICUA · CONTROL DE ACCESO
+            </div>
+
+        </div>
+
+
+        <section class="panel">
+
+            <h2>
+                Historial personal de accesos
+            </h2>
+
+            <p class="descripcion">
+                Aquí puedes consultar los accesos registrados
+                a tu nombre en el sistema SICUA.
+            </p>
+
+
+            {% if accesos %}
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Fecha
+                                </th>
+
+                                <th>
+                                    Hora
+                                </th>
+
+                                <th>
+                                    Código de acceso
+                                </th>
+
+                                <th>
+                                    Estado
+                                </th>
+
+                                <th>
+                                    Vigilante
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for acceso in accesos %}
+
+                                <tr>
+
+                                    <td>
+                                        {{ acceso["fecha"] }}
+                                    </td>
+
+                                    <td>
+                                        {{ acceso["hora"] }}
+                                    </td>
+
+                                    <td>
+                                        {{ acceso["codigo_acceso"] }}
+                                    </td>
+
+                                    <td>
+
+                                        {% if acceso["estado"] == "Permitido" %}
+
+                                            <span class="estado permitido">
+                                                Permitido
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="estado denegado">
+                                                {{ acceso["estado"] }}
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if acceso["nombre_vigilante"] %}
+
+                                            {{ acceso["nombre_vigilante"] }}
+
+                                        {% else %}
+
+                                            No registrado
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="sin-registros">
+
+                    No tienes accesos registrados todavía.
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

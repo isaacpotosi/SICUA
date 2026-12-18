@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SICUA - Crear cuenta</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 30px 20px;
+        }
+
+        .contenedor {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .tarjeta {
+            background: white;
+            border-radius: 18px;
+            padding: 35px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .logo {
+            text-align: center;
+            color: #164674;
+            font-size: 46px;
+            font-weight: bold;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #123f6b;
+            margin-bottom: 8px;
+        }
+
+        .descripcion {
+            color: #5d6770;
+            margin-bottom: 25px;
+        }
+
+        .mensaje {
+            background: #fdeaea;
+            border: 1px solid #efbcbc;
+            color: #9c2929;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .exito {
+            background: #e5f4e5;
+            border: 1px solid #b9d9b9;
+            color: #2f6932;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .fila {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #123f6b;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #b8c1ca;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #205b91;
+            box-shadow: 0 0 0 2px rgba(32, 91, 145, 0.10);
+        }
+
+        .contrasena-contenedor {
+            position: relative;
+        }
+
+        .contrasena-contenedor input {
+            padding-right: 50px;
+        }
+
+        .boton-ojo {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 21px;
+        }
+
+        .ayuda {
+            margin-top: 5px;
+            color: #6a737b;
+            font-size: 13px;
+        }
+
+        .seccion {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #dce1e5;
+        }
+
+        .seccion h2 {
+            color: #123f6b;
+            font-size: 22px;
+        }
+
+        .boton {
+            width: 100%;
+            border: none;
+            background: #205b91;
+            color: white;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .boton:hover {
+            background: #164674;
+        }
+
+        .volver {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #205b91;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .oculto {
+            display: none;
+        }
+
+        .lista-ayuda {
+            margin-top: 6px;
+            color: #6a737b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+
+            .fila {
+                grid-template-columns: 1fr;
+            }
+
+            .tarjeta {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="contenedor">
+
+    <section class="tarjeta">
+
+        <div class="logo">
+            SICUA
+        </div>
+
+        <div class="subtitulo">
+            Sistema Inteligente de Control de Acceso Universitario
+        </div>
+
+
+        <h1>
+            Crear una cuenta
+        </h1>
+
+        <p class="descripcion">
+            Registra tus datos para poder iniciar sesión en SICUA.
+        </p>
+
+
+        {% if mensaje %}
+
+            <div class="mensaje">
+                {{ mensaje }}
+            </div>
+
+        {% endif %}
+
+
+        {% if exito %}
+
+            <div class="exito">
+                {{ exito }}
+            </div>
+
+            <a
+                class="volver"
+                href="/"
+            >
+                ← Ir al inicio de sesión
+            </a>
+
+        {% endif %}
+
+
+        {% if not exito %}
+
+        <form
+            method="POST"
+            action="/registro"
+        >
+
+            <!-- =========================================
+                 DATOS GENERALES
+            ========================================== -->
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        placeholder="Escribe tu nombre completo"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="documento">
+                        Documento
+                    </label>
+
+                    <input
+                        type="text"
+                        id="documento"
+                        name="documento"
+                        placeholder="Escribe tu documento"
+                        required
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div class="campo">
+
+                <label for="correo">
+                    Correo electrónico
+                </label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="ejemplo@unipacifico.edu.co"
+                    required
+                >
+
+            </div>
+
+
+            <div class="fila">
+
+                <div class="campo">
+
+                    <label for="contrasena">
+                        Contraseña
+                    </label>
+
+                    <div class="contrasena-contenedor">
+
+                        <input
+                            type="password"
+                            id="contrasena"
+                            name="contrasena"
+                            minlength="4"
+                            placeholder="Crea tu contraseña"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="boton-ojo"
+                            onclick="mostrarContrasena('contrasena', this)"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="confirmar_contrasena">
+                        Confirmar contraseña
+                    </label>
+
+                    <div class="contrasena-contenedor">
+
+                        <input
+                            type="password"
+                            id="confirmar_contrasena"
+                            name="confirmar_contrasena"
+                            minlength="4"
+                            placeholder="Repite tu contraseña"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="boton-ojo"
+                            onclick="mostrarContrasena('confirmar_contrasena', this)"
+                        >
+                            👁️
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 TIPO DE CUENTA
+            ========================================== -->
+
+            <div class="campo">
+
+                <label for="tipo_usuario">
+                    Tipo de cuenta
+                </label>
+
+                <select
+                    id="tipo_usuario"
+                    name="tipo_usuario"
+                    onchange="cambiarTipo()"
+                    required
+                >
+
+                    <option value="Estudiante">
+                        Estudiante
+                    </option>
+
+                    <option value="Docente">
+                        Docente
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- =========================================
+                 DATOS ESTUDIANTE
+            ========================================== -->
+
+            <div
+                id="datos-estudiante"
+                class="seccion"
+            >
+
+                <h2>
+                    🎓 Información académica
+                </h2>
+
+
+                <div class="campo">
+
+                    <label for="codigo_estudiantil">
+                        Código estudiantil
+                    </label>
+
+                    <input
+                        type="text"
+                        id="codigo_estudiantil"
+                        name="codigo_estudiantil"
+                        placeholder="Ejemplo: 58371629"
+                        required
+                    >
+
+                    <div class="ayuda">
+                        Escribe el código estudiantil asignado por la universidad.
+                    </div>
+
+                </div>
+
+
+                <div class="fila">
+
+                    <!-- =================================
+                         PROGRAMA ACADÉMICO
+                    ================================== -->
+
+                    <div class="campo">
+
+                        <label for="carrera">
+                            Programa académico
+                        </label>
+
+                        <input
+                            type="text"
+                            id="carrera"
+                            name="carrera"
+                            list="programas-academicos"
+                            placeholder="Escribe o selecciona un programa"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <datalist id="programas-academicos">
+
+                            <option value="Administración de Negocios Internacionales"></option>
+
+                            <option value="Agronomía"></option>
+
+                            <option value="Arquitectura"></option>
+
+                            <option value="Ingeniería Civil"></option>
+
+                            <option value="Ingeniería de Sistemas"></option>
+
+                            <option value="Sociología"></option>
+
+                            <option value="Turismo"></option>
+
+                            <option value="Tecnología en Construcciones Civiles"></option>
+
+                            <option value="Tecnología en Producción Piscícola"></option>
+
+                        </datalist>
+
+                        <div class="ayuda">
+                            Puedes escribir para buscar o seleccionar una opción de la lista.
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         SEMESTRE
+                    ================================== -->
+
+                    <div class="campo">
+
+                        <label for="semestre">
+                            Semestre
+                        </label>
+
+                        <input
+                            type="text"
+                            id="semestre"
+                            name="semestre"
+                            list="semestres"
+                            inputmode="numeric"
+                            pattern="([1-9]|10)"
+                            maxlength="2"
+                            placeholder="Escribe o selecciona"
+                            autocomplete="off"
+                            required
+                        >
+
+                        <datalist id="semestres">
+
+                            <option value="1"></option>
+                            <option value="2"></option>
+                            <option value="3"></option>
+                            <option value="4"></option>
+                            <option value="5"></option>
+                            <option value="6"></option>
+                            <option value="7"></option>
+                            <option value="8"></option>
+                            <option value="9"></option>
+                            <option value="10"></option>
+
+                        </datalist>
+
+                        <div class="ayuda">
+                            Puedes escribir el número o seleccionarlo. Solo se permite del 1 al 10.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 DATOS DOCENTE
+            ========================================== -->
+
+            <div
+                id="datos-docente"
+                class="seccion oculto"
+            >
+
+                <h2>
+                    💼 Información profesional
+                </h2>
+
+
+                <div class="campo">
+
+                    <label for="cargo">
+                        Cargo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cargo"
+                        name="cargo"
+                        placeholder="Ejemplo: Docente"
+                    >
+
+                </div>
+
+
+                <div class="fila">
+
+                    <div class="campo">
+
+                        <label for="profesion">
+                            Profesión
+                        </label>
+
+                        <input
+                            type="text"
+                            id="profesion"
+                            name="profesion"
+                            placeholder="Ejemplo: Ingeniero de Sistemas"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="area">
+                            Área
+                        </label>
+
+                        <input
+                            type="text"
+                            id="area"
+                            name="area"
+                            placeholder="Ejemplo: Tecnología y Sistemas"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="fila">
+
+                    <div class="campo">
+
+                        <label for="dependencia">
+                            Dependencia
+                        </label>
+
+                        <input
+                            type="text"
+                            id="dependencia"
+                            name="dependencia"
+                            placeholder="Ejemplo: Facultad de Ingeniería"
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="correo_institucional">
+                            Correo institucional
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo_institucional"
+                            name="correo_institucional"
+                            placeholder="correo@unipacifico.edu.co"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="boton"
+            >
+                Crear mi cuenta
+            </button>
+
+        </form>
+
+        {% endif %}
+
+
+        {% if not exito %}
+
+            <a
+                class="volver"
+                href="/"
+            >
+                ← Ya tengo una cuenta, iniciar sesión
+            </a>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+
+<script>
+
+    function mostrarContrasena(
+        id,
+        boton
+    ) {
+
+        const campo = document.getElementById(id);
+
+        if (campo.type === "password") {
+
+            campo.type = "text";
+
+            boton.textContent = "🙈";
+
+        } else {
+
+            campo.type = "password";
+
+            boton.textContent = "👁️";
+
+        }
+
+    }
+
+
+    function cambiarTipo() {
+
+        const tipo = document.getElementById(
+            "tipo_usuario"
+        ).value;
+
+        const estudiante =
+            document.getElementById(
+                "datos-estudiante"
+            );
+
+        const docente =
+            document.getElementById(
+                "datos-docente"
+            );
+
+        const codigo =
+            document.getElementById(
+                "codigo_estudiantil"
+            );
+
+        const carrera =
+            document.getElementById(
+                "carrera"
+            );
+
+        const semestre =
+            document.getElementById(
+                "semestre"
+            );
+
+        const cargo =
+            document.getElementById(
+                "cargo"
+            );
+
+
+        if (tipo === "Estudiante") {
+
+            estudiante.classList.remove(
+                "oculto"
+            );
+
+            docente.classList.add(
+                "oculto"
+            );
+
+            codigo.required = true;
+            carrera.required = true;
+            semestre.required = true;
+
+            cargo.required = false;
+
+        } else {
+
+            estudiante.classList.add(
+                "oculto"
+            );
+
+            docente.classList.remove(
+                "oculto"
+            );
+
+            codigo.required = false;
+            carrera.required = false;
+            semestre.required = false;
+
+            cargo.required = true;
+
+        }
+
+    }
+
+
+    /*
+     * Validación visual adicional del semestre.
+     *
+     * El servidor también deberá validar este dato.
+     * Solo se permiten los valores del 1 al 10.
+     */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const semestre =
+                document.getElementById(
+                    "semestre"
+                );
+
+            if (!semestre) {
+                return;
+            }
+
+            semestre.addEventListener(
+                "input",
+                function () {
+
+                    const valor =
+                        semestre.value.trim();
+
+                    if (
+                        valor !== "" &&
+                        !/^(10|[1-9])$/.test(valor)
+                    ) {
+
+                        semestre.setCustomValidity(
+                            "El semestre debe ser un número del 1 al 10."
+                        );
+
+                    } else {
+
+                        semestre.setCustomValidity("");
+
+                    }
+
+                }
+            );
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

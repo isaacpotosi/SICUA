@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>SICUA - Mi perfil</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background: #eef3f8;
+
+            color: #172b43;
+
+        }
+
+
+        /* =========================================
+           ESTRUCTURA GENERAL
+        ========================================= */
+
+        .contenedor {
+
+            display: flex;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* =========================================
+           MENÚ LATERAL
+        ========================================= */
+
+        .menu {
+
+            width: 285px;
+
+            flex-shrink: 0;
+
+            padding: 25px 18px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #071d35 0%,
+                    #0b3158 55%,
+                    #164674 100%
+                );
+
+            box-shadow:
+                5px 0 22px
+                rgba(
+                    7,
+                    29,
+                    53,
+                    0.18
+                );
+
+        }
+
+
+        .marca {
+
+            padding:
+                5px 10px 25px;
+
+            margin-bottom: 20px;
+
+            border-bottom:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.13
+                );
+
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+
+        .logo-icono {
+
+            width: 48px;
+
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 13px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            font-size: 24px;
+
+        }
+
+
+        .logo-texto {
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .subtitulo {
+
+            margin-top: 10px;
+
+            color: #cbdbea;
+
+            font-size: 12px;
+
+            line-height: 1.45;
+
+        }
+
+
+        /* =========================================
+           USUARIO
+        ========================================= */
+
+        .usuario-menu {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin:
+                0 5px 22px;
+
+            padding: 15px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            border:
+                1px solid
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+        }
+
+
+        .avatar {
+
+            width: 43px;
+
+            height: 43px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            background: #dceaf7;
+
+            color: #0b3158;
+
+            font-size: 20px;
+
+        }
+
+
+        .usuario-datos {
+
+            min-width: 0;
+
+        }
+
+
+        .usuario-datos strong {
+
+            display: block;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+
+            font-size: 14px;
+
+        }
+
+
+        .usuario-datos span {
+
+            display: block;
+
+            margin-top: 4px;
+
+            color: #bcd0e3;
+
+            font-size: 12px;
+
+        }
+
+
+        /* =========================================
+           OPCIONES DEL MENÚ
+        ========================================= */
+
+        .opcion {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            margin-bottom: 7px;
+
+            padding:
+                13px 14px;
+
+            border-radius: 11px;
+
+            color: #e7f0f8;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .opcion:hover {
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.10
+                );
+
+            transform:
+                translateX(2px);
+
+        }
+
+
+        .opcion.activa {
+
+            background: white;
+
+            color: #0b3158;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 5px 15px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.12
+                );
+
+        }
+
+
+        .cerrar {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            margin-top: 25px;
+
+            padding: 13px;
+
+            border-radius: 11px;
+
+            background: #b83232;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .cerrar:hover {
+
+            background: #992626;
+
+        }
+
+
+        /* =========================================
+           CONTENIDO PRINCIPAL
+        ========================================= */
+
+        .contenido {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding:
+                32px 38px;
+
+        }
+
+
+        .encabezado {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .encabezado h1 {
+
+            margin: 0;
+
+            color: #0b3158;
+
+            font-size: 34px;
+
+        }
+
+
+        .sistema {
+
+            padding:
+                8px 14px;
+
+            border-radius: 20px;
+
+            background: #dce8f3;
+
+            color: #164674;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           PRESENTACIÓN
+        ========================================= */
+
+        .bienvenida {
+
+            position: relative;
+
+            overflow: hidden;
+
+            margin-bottom: 22px;
+
+            padding:
+                27px 32px;
+
+            border-radius: 18px;
+
+            color: white;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071d35,
+                    #164674
+                );
+
+            box-shadow:
+                0 12px 28px
+                rgba(
+                    7,
+                    29,
+                    53,
+                    0.18
+                );
+
+        }
+
+
+        .bienvenida::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 230px;
+
+            height: 230px;
+
+            right: -90px;
+
+            top: -120px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.07
+                );
+
+        }
+
+
+        .bienvenida h2 {
+
+            position: relative;
+
+            z-index: 1;
+
+            margin:
+                0 0 8px;
+
+            font-size: 27px;
+
+        }
+
+
+        .bienvenida p {
+
+            position: relative;
+
+            z-index: 1;
+
+            max-width: 850px;
+
+            margin: 0;
+
+            color: #dce9f6;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================================
+           TARJETA DEL PERFIL
+        ========================================= */
+
+        .tarjeta {
+
+            background: white;
+
+            border:
+                1px solid
+                #dbe4ec;
+
+            border-radius: 18px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 8px 24px
+                rgba(
+                    17,
+                    44,
+                    70,
+                    0.07
+                );
+
+        }
+
+        /* FOTOGRAFÍA DE PERFIL */
+
+.foto-perfil {
+    text-align: center;
+    padding-bottom: 30px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #ddd;
+}
+
+.foto-perfil-marco {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #e8f0f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid #164674;
+}
+
+.foto-perfil-marco img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.foto-perfil-marco span {
+    font-size: 65px;
+}
+
+.foto-perfil h3 {
+    color: #123f6b;
+    margin-bottom: 8px;
+}
+
+.foto-perfil p {
+    color: #666;
+    font-size: 14px;
+}
+
+.foto-perfil input {
+    display: block;
+    margin: 15px auto;
+    max-width: 300px;
+}
+
+.foto-perfil button {
+    background: #164674;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.foto-perfil button:hover {
+    background: #123653;
+}
+
+
+        .cabecera-perfil {
+
+            text-align: center;
+
+            margin-bottom: 28px;
+
+        }
+
+
+        .icono-perfil {
+
+            width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin:
+                0 auto 15px;
+
+            border-radius: 20px;
+
+            background: #e8f0f7;
+
+            color: #164674;
+
+            font-size: 34px;
+
+        }
+
+
+        .cabecera-perfil h2 {
+
+            margin: 0;
+
+            color: #0b3158;
+
+            font-size: 25px;
+
+        }
+
+
+        .cabecera-perfil p {
+
+            margin:
+                8px auto 0;
+
+            max-width: 650px;
+
+            color: #718194;
+
+            font-size: 14px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================================
+           MENSAJE
+        ========================================= */
+
+        .mensaje {
+
+            max-width: 650px;
+
+            margin:
+                0 auto 22px;
+
+            padding:
+                14px 16px;
+
+            border-radius: 11px;
+
+            background: #ecf9f1;
+
+            border:
+                1px solid
+                #b9e7ca;
+
+            color: #12623d;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           FORMULARIO
+        ========================================= */
+
+        .formulario {
+
+            max-width: 650px;
+
+            margin: 0 auto;
+
+        }
+
+
+        .campo {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .campo label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: #23384f;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+        }
+
+
+        .campo input {
+
+            width: 100%;
+
+            padding:
+                15px 16px;
+
+            border:
+                2px solid
+                #d3dee8;
+
+            border-radius: 11px;
+
+            outline: none;
+
+            background: #f8fafc;
+
+            color: #172b43;
+
+            font-size: 16px;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .campo input:focus {
+
+            border-color: #164674;
+
+            background: white;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(
+                    22,
+                    70,
+                    116,
+                    0.10
+                );
+
+        }
+
+
+        /* =========================================
+           CARGO
+        ========================================= */
+
+        .cargo {
+
+            width: 100%;
+
+            padding:
+                15px 16px;
+
+            border-radius: 11px;
+
+            background: #e8f0f7;
+
+            color: #164674;
+
+            font-size: 16px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* =========================================
+           BOTONES
+        ========================================= */
+
+        .acciones {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 28px;
+
+        }
+
+
+        .boton {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 150px;
+
+            padding:
+                13px 20px;
+
+            border: 0;
+
+            border-radius: 11px;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition:
+                0.2s ease;
+
+        }
+
+
+        .boton-guardar {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #071d35,
+                    #164674
+                );
+
+            color: white;
+
+            box-shadow:
+                0 7px 16px
+                rgba(
+                    11,
+                    49,
+                    88,
+                    0.20
+                );
+
+        }
+
+
+        .boton-guardar:hover {
+
+            transform:
+                translateY(-1px);
+
+        }
+
+
+        .boton-volver {
+
+            background: #e4ebf2;
+
+            color: #17324f;
+
+        }
+
+
+        .boton-volver:hover {
+
+            background: #d5e0ea;
+
+        }
+
+
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+        @media (max-width: 850px) {
+
+            .contenedor {
+
+                flex-direction: column;
+
+            }
+
+
+            .menu {
+
+                width: 100%;
+
+            }
+
+
+            .contenido {
+
+                padding: 25px;
+
+            }
+
+
+            .encabezado {
+
+                align-items:
+                    flex-start;
+
+                flex-direction:
+                    column;
+
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .contenido {
+
+                padding: 18px;
+
+            }
+
+
+            .tarjeta {
+
+                padding:
+                    23px 16px;
+
+            }
+
+
+            .acciones {
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .boton {
+
+                width: 100%;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor">
+
+
+    <!-- =====================================
+         MENÚ LATERAL
+    ====================================== -->
+
+    <aside class="menu">
+
+
+        <div class="marca">
+
+            <div class="logo">
+
+                <div class="logo-icono">
+                    🔐
+                </div>
+
+                <div class="logo-texto">
+                    SICUA
+                </div>
+
+            </div>
+
+
+            <div class="subtitulo">
+
+                Sistema Inteligente de
+                Control de Acceso Universitario
+
+            </div>
+
+        </div>
+
+
+        <div class="usuario-menu">
+
+            <div class="avatar">
+                👮
+            </div>
+
+
+            <div class="usuario-datos">
+
+                <strong>
+                    {{ usuario["nombre"] }}
+                </strong>
+
+                <span>
+                    Vigilante
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <a
+            class="opcion"
+            href="/vigilante"
+        >
+
+            📷
+
+            <span>
+                Control de acceso
+            </span>
+
+        </a>
+
+
+        <a
+            class="opcion activa"
+            href="/perfil-vigilante"
+        >
+
+            👤
+
+            <span>
+                Mi perfil
+            </span>
+
+        </a>
+
+
+        <a
+            class="opcion"
+            href="/configuracion"
+        >
+
+            ⚙️
+
+            <span>
+                Configuración
+            </span>
+
+        </a>
+
+
+        <a
+            class="cerrar"
+            href="/logout"
+        >
+
+            ↪
+
+            Cerrar sesión
+
+        </a>
+
+
+    </aside>
+
+
+    <!-- =====================================
+         CONTENIDO PRINCIPAL
+    ====================================== -->
+
+    <main class="contenido">
+
+
+        <div class="encabezado">
+
+            <h1>
+                Mi perfil
+            </h1>
+
+
+            <div class="sistema">
+                SICUA · VIGILANCIA
+            </div>
+
+        </div>
+
+
+        <section class="bienvenida">
+
+            <h2>
+                Información del Vigilante
+            </h2>
+
+
+            <p>
+
+                Desde este espacio puedes consultar
+                y actualizar tus datos personales
+                como Vigilante de SICUA.
+
+            </p>
+
+        </section>
+
+
+        <section class="tarjeta">
+
+            <!-- FOTOGRAFÍA DE PERFIL -->
+
+<div class="foto-perfil">
+
+    <div class="foto-perfil-marco">
+
+        {% if usuario["foto_perfil"] %}
+
+            <img
+                src="{{ url_for('static', filename=usuario['foto_perfil']) }}"
+                alt="Fotografía de perfil"
+            >
+
+        {% else %}
+
+            <span>👮</span>
+
+        {% endif %}
+
+    </div>
+
+    <h3>Mi fotografía</h3>
+
+    <p>
+        Sube una fotografía para identificarte en SICUA.
+    </p>
+
+    <form
+        action="{{ url_for('actualizar_foto_perfil') }}"
+        method="POST"
+        enctype="multipart/form-data"
+    >
+
+        <input
+            type="file"
+            name="foto"
+            accept=".jpg,.jpeg,.png,.webp"
+            required
+        >
+
+        <button type="submit">
+            📷 Actualizar fotografía
+        </button>
+
+    </form>
+
+    {% if usuario["foto_perfil"] %}
+
+    <form
+        action="{{ url_for('eliminar_foto_perfil') }}"
+        method="POST"
+        onsubmit="return confirm('¿Estás seguro de que deseas quitar tu fotografía?');"
+    >
+
+        <button
+            type="submit"
+            style="background: #b83232; margin-top: 10px;"
+        >
+            🗑️ Quitar fotografía
+        </button>
+
+    </form>
+
+{% endif %}
+
+</div>
+
+
+            <div class="cabecera-perfil">
+
+
+                <div class="icono-perfil">
+                    👮
+                </div>
+
+
+                <h2>
+                    Datos personales
+                </h2>
+
+
+                <p>
+
+                    Actualiza tu nombre y edad.
+                    El cargo de Vigilante es administrado
+                    por SICUA.
+
+                </p>
+
+            </div>
+
+
+            {% if mensaje %}
+
+                <div class="mensaje">
+
+                    {{ mensaje }}
+
+                </div>
+
+            {% endif %}
+
+
+            <form
+                class="formulario"
+                method="POST"
+            >
+
+
+                <div class="campo">
+
+                    <label for="nombre">
+
+                        Nombre completo
+
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        value="{{ usuario.nombre or '' }}"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="edad">
+
+                        Edad
+
+                    </label>
+
+
+                    <input
+                        type="number"
+                        id="edad"
+                        name="edad"
+                        min="1"
+                        max="100"
+                        value="{{ usuario.edad or '' }}"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Cargo
+                    </label>
+
+
+                    <div class="cargo">
+
+                        Vigilante
+
+                    </div>
+
+                </div>
+
+
+                <div class="acciones">
+
+
+                    <button
+                        type="submit"
+                        class="boton boton-guardar"
+                    >
+
+                        💾 Guardar cambios
+
+                    </button>
+
+
+                    <a
+                        href="{{ url_for('vigilante') }}"
+                        class="boton boton-volver"
+                    >
+
+                        ← Volver
+
+                    </a>
+
+
+                </div>
+
+
+            </form>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

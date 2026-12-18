@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SICUA - Información profesional</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #e8edf2;
+            color: #222;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           MENÚ LATERAL
+        ========================= */
+
+        .menu {
+            width: 290px;
+            background: #164674;
+            color: white;
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 38px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 16px;
+            line-height: 1.2;
+            margin-bottom: 40px;
+        }
+
+        .usuario-menu {
+            background: #315e88;
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 30px;
+        }
+
+        .usuario-menu strong {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .usuario-menu span {
+            font-size: 15px;
+        }
+
+        .opcion {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            font-size: 18px;
+        }
+
+        .opcion:hover {
+            background: #315e88;
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #164674;
+            font-weight: bold;
+        }
+
+        .cerrar {
+            display: block;
+            text-align: center;
+            background: #d63b2c;
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 9px;
+            margin-top: 35px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cerrar:hover {
+            background: #b92f23;
+        }
+
+        /* =========================
+           CONTENIDO
+        ========================= */
+
+        .contenido {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+            background: #e8edf2;
+        }
+
+        .encabezado {
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0 0 8px;
+            font-size: 40px;
+            color: #123f6b;
+        }
+
+        .encabezado p {
+            margin: 0;
+            color: #555;
+            font-size: 18px;
+        }
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        .mensaje {
+            background: #dff2df;
+            border: 1px solid #a9d5a9;
+            color: #286228;
+            border-radius: 10px;
+            padding: 15px 18px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        /* =========================
+           PANEL
+        ========================= */
+
+        .panel {
+            background: #d9dee3;
+            border: 1px solid #c1c8cf;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.10);
+        }
+
+        .panel h2 {
+            margin: 0 0 8px;
+            color: #123f6b;
+            font-size: 29px;
+        }
+
+        .descripcion {
+            margin: 0 0 25px;
+            color: #4f5963;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        /* =========================
+           FORMULARIO
+        ========================= */
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
+
+        .campo label {
+            font-weight: bold;
+            color: #123f6b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #aeb7c0;
+            border-radius: 8px;
+            background: white;
+            color: #222;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .campo input:focus {
+            border-color: #205b91;
+            box-shadow: 0 0 0 2px rgba(32, 91, 145, 0.12);
+        }
+
+        /* =========================
+           CAMPOS PROTEGIDOS
+        ========================= */
+
+        .campo-protegido {
+            background: #eef1f4 !important;
+            color: #555 !important;
+        }
+
+        .ayuda {
+            margin-top: 6px;
+            color: #68727c;
+            font-size: 13px;
+        }
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        .acciones {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .boton {
+            border: none;
+            border-radius: 8px;
+            padding: 14px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .boton-guardar {
+            background: #205b91;
+            color: white;
+        }
+
+        .boton-guardar:hover {
+            background: #164674;
+        }
+
+        .boton-cancelar {
+            background: #737d86;
+            color: white;
+        }
+
+        .boton-cancelar:hover {
+            background: #5f6870;
+        }
+
+        /* =========================
+           INFORMACIÓN
+        ========================= */
+
+        .nota {
+            margin-top: 25px;
+            padding: 16px 18px;
+            background: #eef1f4;
+            border-radius: 9px;
+            border: 1px solid #cbd1d6;
+            color: #4f5963;
+            line-height: 1.5;
+            font-size: 15px;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 850px) {
+
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .contenido {
+                padding: 25px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .contenido {
+                padding: 18px;
+            }
+
+            .encabezado h1 {
+                font-size: 32px;
+            }
+
+            .panel {
+                padding: 22px 18px;
+            }
+
+            .panel h2 {
+                font-size: 25px;
+            }
+
+            .acciones {
+                flex-direction: column;
+            }
+
+            .boton {
+                width: 100%;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- =========================
+         MENÚ LATERAL
+    ========================= -->
+
+    <aside class="menu">
+
+    <div class="logo">
+        SICUA
+    </div>
+
+    <div class="subtitulo">
+        Sistema Inteligente de Control de Acceso Universitario
+    </div>
+
+    <div class="usuario-menu">
+
+        <strong>
+            {{ usuario["nombre"] }}
+        </strong>
+
+        <span>
+            {{ usuario["tipo_usuario"] }}
+        </span>
+
+    </div>
+
+    {% set tipo = usuario["tipo_usuario"]|trim|lower %}
+
+
+    {% if tipo == "administrador" %}
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion activa"
+            href="/profesional"
+        >
+            💼 Información profesional
+        </a>
+
+        <a
+            class="opcion"
+            href="/admin/evento/crear"
+        >
+            📅 Crear evento
+        </a>
+
+        <a
+            class="opcion"
+            href="/admin/usuarios"
+        >
+            👥 Administrar usuarios
+        </a>
+
+        <a
+            class="opcion"
+            href="/control-administrador"
+        >
+            📷 Control de acceso
+        </a>
+
+        <a
+            class="opcion"
+            href="/historial"
+        >
+            📋 Historial general
+        </a>
+
+        <a
+            class="opcion"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+    {% elif tipo == "docente" %}
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion activa"
+            href="/profesional"
+        >
+            💼 Información profesional
+        </a>
+
+        <a
+            class="opcion"
+            href="/mis-accesos"
+        >
+            📋 Mis accesos
+        </a>
+
+        <a
+            class="opcion"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+    {% elif tipo == "estudiante" %}
+
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠 Inicio
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion"
+            href="/academica"
+        >
+            🎓 Información académica
+        </a>
+
+        <a
+            class="opcion"
+            href="/mis-accesos"
+        >
+            📋 Mis accesos
+        </a>
+
+        <a
+            class="opcion"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+
+    {% elif tipo == "vigilante" %}
+
+        <a
+            class="opcion"
+            href="/vigilante"
+        >
+            📷 Control de acceso
+        </a>
+
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤 Mi perfil
+        </a>
+
+        <a
+            class="opcion"
+            href="/configuracion"
+        >
+            ⚙️ Configuración
+        </a>
+
+    {% endif %}
+
+
+    <a
+        class="cerrar"
+        href="/logout"
+    >
+        ↪ Cerrar sesión
+    </a>
+
+</aside>
+
+
+    <!-- =========================
+         CONTENIDO
+    ========================= -->
+
+    <main class="contenido">
+
+        <div class="encabezado">
+
+            <h1>
+                Información profesional
+            </h1>
+
+            <p>
+                Configura y actualiza tu información profesional.
+            </p>
+
+        </div>
+
+
+        {% if mensaje %}
+
+            <div class="mensaje">
+                {{ mensaje }}
+            </div>
+
+        {% endif %}
+
+
+        <section class="panel">
+
+            <h2>
+                Mis datos profesionales
+            </h2>
+
+            <p class="descripcion">
+                Puedes actualizar la información profesional
+                asociada a tu cuenta de administrador.
+                Los cambios se guardarán directamente en la
+                base de datos de SICUA.
+            </p>
+
+
+            <form
+                class="formulario"
+                method="POST"
+                action="/profesional"
+            >
+
+                <div class="campo">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        value="{{ usuario['nombre'] or '' }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="cargo">
+                        Cargo
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cargo"
+                        name="cargo"
+                        value="{{ usuario['cargo'] or '' }}"
+                        placeholder="Ejemplo: Administrador"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="profesion">
+                        Profesión
+                    </label>
+
+                    <input
+                        type="text"
+                        id="profesion"
+                        name="profesion"
+                        value="{{ usuario['profesion'] or '' }}"
+                        placeholder="Ejemplo: Ingeniero de Sistemas"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="area">
+                        Área administrativa
+                    </label>
+
+                    <input
+                        type="text"
+                        id="area"
+                        name="area"
+                        value="{{ usuario['area'] or '' }}"
+                        placeholder="Ejemplo: Tecnología / Sistemas"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="dependencia">
+                        Dependencia
+                    </label>
+
+                    <input
+                        type="text"
+                        id="dependencia"
+                        name="dependencia"
+                        value="{{ usuario['dependencia'] or '' }}"
+                        placeholder="Ejemplo: Dirección de Tecnología"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="correo_institucional">
+                        Correo institucional
+                    </label>
+
+                    <input
+                        type="email"
+                        id="correo_institucional"
+                        name="correo_institucional"
+                        value="{{ usuario['correo_institucional'] or '' }}"
+                        placeholder="Ejemplo: usuario@universidad.edu.co"
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Tipo de usuario
+                    </label>
+
+                    <input
+                        class="campo-protegido"
+                        type="text"
+                        value="{{ usuario['tipo_usuario'] }}"
+                        readonly
+                    >
+
+                    <span class="ayuda">
+                        Este dato no puede modificarse desde esta pantalla.
+                    </span>
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label>
+                        Código de acceso
+                    </label>
+
+                    <input
+                        class="campo-protegido"
+                        type="text"
+                        value="{{ usuario['codigo_estudiantil'] or '' }}"
+                        readonly
+                    >
+
+                    <span class="ayuda">
+                        El código de acceso es administrado por SICUA.
+                    </span>
+
+                </div>
+
+
+                <div class="acciones">
+
+                    <button
+                        type="submit"
+                        class="boton boton-guardar"
+                    >
+                        💾 Guardar cambios
+                    </button>
+
+                    <a
+                        href="/panel"
+                        class="boton boton-cancelar"
+                    >
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <div class="nota">
+
+                <strong>Importante:</strong>
+                cuando guardes los cambios, la información profesional
+                se actualizará en MySQL. Los datos aparecerán nuevamente
+                cuando vuelvas a ingresar a SICUA.
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

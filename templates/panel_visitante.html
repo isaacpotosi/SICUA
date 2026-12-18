@@ -1,0 +1,568 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SICUA - Panel del visitante</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #eef3f8;
+            color: #172b43;
+        }
+
+        .contenedor {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* BARRA LATERAL */
+        .menu {
+            width: 285px;
+            flex-shrink: 0;
+            padding: 25px 18px;
+            color: white;
+            background: linear-gradient(
+                180deg,
+                #071d35 0%,
+                #0b3158 55%,
+                #164674 100%
+            );
+            box-shadow: 5px 0 22px rgba(7, 29, 53, 0.18);
+        }
+
+        .marca {
+            padding: 5px 10px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.13);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icono {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 13px;
+            background: rgba(255,255,255,0.12);
+            font-size: 24px;
+        }
+
+        .logo-texto {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .subtitulo {
+            margin-top: 10px;
+            color: #cbdbea;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        /* USUARIO */
+        .usuario-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 0 5px 22px;
+            padding: 15px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.10);
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+
+        .avatar {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #dceaf7;
+            color: #0b3158;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .usuario-datos {
+            min-width: 0;
+        }
+
+        .usuario-datos strong {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 14px;
+        }
+
+        .usuario-datos span {
+            display: block;
+            margin-top: 4px;
+            color: #bcd0e3;
+            font-size: 12px;
+        }
+
+        /* OPCIONES */
+        .opcion {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 7px;
+            padding: 13px 14px;
+            border-radius: 11px;
+            color: #e7f0f8;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.2s ease;
+        }
+
+        .opcion:hover {
+            background: rgba(255,255,255,0.10);
+            transform: translateX(2px);
+        }
+
+        .opcion.activa {
+            background: white;
+            color: #0b3158;
+            font-weight: 700;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .separador {
+            height: 1px;
+            margin: 18px 8px;
+            background: rgba(255,255,255,0.12);
+        }
+
+        .cerrar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+            padding: 13px;
+            border-radius: 11px;
+            background: #b83232;
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            transition: 0.2s ease;
+        }
+
+        .cerrar:hover {
+            background: #992626;
+        }
+
+        /* CONTENIDO */
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            padding: 32px 38px;
+        }
+
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .encabezado h1 {
+            margin: 0;
+            color: #0b3158;
+            font-size: 34px;
+        }
+
+        .sistema {
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #dce8f3;
+            color: #164674;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* BIENVENIDA */
+        .bienvenida {
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 22px;
+            padding: 30px 34px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(135deg, #071d35, #164674);
+            box-shadow: 0 12px 28px rgba(7,29,53,0.18);
+        }
+
+        .bienvenida::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            right: -90px;
+            top: -120px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.07);
+        }
+
+        .bienvenida h2 {
+            position: relative;
+            z-index: 1;
+            margin: 0 0 9px;
+            font-size: 28px;
+        }
+
+        .bienvenida p {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0;
+            color: #dce9f6;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* CÓDIGO QR */
+        .codigo-acceso {
+            padding: 28px;
+            border-radius: 18px;
+            background: white;
+            border: 1px solid #dbe4ec;
+            box-shadow: 0 8px 24px rgba(17,44,70,0.07);
+            text-align: center;
+        }
+
+        .codigo-acceso h2 {
+            margin: 0;
+            color: #0b3158;
+            font-size: 23px;
+        }
+
+        .descripcion-codigo {
+            margin: 8px 0 20px;
+            color: #6c7c8d;
+            font-size: 14px;
+        }
+
+        .barcode-area {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d6e0e9;
+            border-radius: 12px;
+            background: #f8fafc;
+        }
+
+        #codigoQR {
+            display: block;
+            width: 190px;
+            height: 190px;
+            object-fit: contain;
+        }
+
+        .numero-codigo {
+            margin-top: 16px;
+            color: #586a7d;
+            font-size: 15px;
+        }
+
+        .numero-codigo strong {
+            color: #0b3158;
+            font-size: 30px;
+            letter-spacing: 1.5px;
+        }
+
+        .instruccion {
+            margin: 8px 0 0;
+            color: #758596;
+            font-size: 13px;
+        }
+
+        .estado-qr {
+            margin-top: 12px;
+            color: #159447;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 850px) {
+            .contenedor {
+                flex-direction: column;
+            }
+
+            .menu {
+                width: 100%;
+            }
+
+            .contenido {
+                padding: 25px;
+            }
+
+            .encabezado {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .contenido {
+                padding: 18px;
+            }
+
+            .bienvenida {
+                padding: 25px;
+            }
+
+            .bienvenida h2 {
+                font-size: 24px;
+            }
+
+            .codigo-acceso {
+                padding: 22px 12px;
+            }
+
+            #codigoQR {
+                width: 170px;
+                height: 170px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="menu">
+
+        <div class="marca">
+            <div class="logo">
+                <div class="logo-icono">🔐</div>
+                <div class="logo-texto">SICUA</div>
+            </div>
+
+            <div class="subtitulo">
+                Sistema Inteligente de
+                Control de Acceso Universitario
+            </div>
+        </div>
+
+        <div class="usuario-menu">
+            <div class="avatar">👤</div>
+
+            <div class="usuario-datos">
+                <strong>
+                    {{ visitante["nombre"] }} {{ visitante["apellido"] }}
+                </strong>
+
+                <span>Visitante</span>
+            </div>
+        </div>
+
+        <a class="opcion activa" href="{{ url_for('panel_visitante') }}">
+            🏠
+            <span>Inicio</span>
+        </a>
+
+        <a class="opcion" href="{{ url_for('perfil_visitante') }}">
+            👤
+            <span>Mi perfil</span>
+        </a>
+
+        <a class="opcion" href="{{ url_for('mi_qr_visitante') }}">
+            📱
+            <span>Mi QR</span>
+        </a>
+
+        <div class="separador"></div>
+
+       <a class="opcion" href="{{ url_for('historial_visitante') }}">
+    📋 <span>Mi historial</span>
+</a>
+
+<a class="opcion" href="{{ url_for('configuracion_visitante') }}">
+    ⚙️ <span>Configuración</span>
+</a>
+
+        <a class="cerrar" href="{{ url_for('cerrar_sesion_visitante') }}">
+            ↪ Cerrar sesión
+        </a>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <div class="encabezado">
+            <h1>Inicio</h1>
+
+            <div class="sistema">
+                SISTEMA SICUA
+            </div>
+        </div>
+
+        <section class="bienvenida">
+
+            <h2>
+                ¡Bienvenido/a,
+                {{ visitante["nombre"] }}!
+            </h2>
+
+            <p>
+                Te damos la bienvenida al Sistema Inteligente
+                de Control de Acceso Universitario. Desde este
+                espacio puedes consultar tu información y
+                utilizar tu código QR temporal para el acceso
+                durante el evento.
+            </p>
+
+        </section>
+
+        <section class="codigo-acceso">
+
+            <h2>TU CÓDIGO QR DE ACCESO</h2>
+
+            <p class="descripcion-codigo">
+                Este es tu código temporal de acceso a SICUA.
+                Se renueva automáticamente cada 60 segundos.
+            </p>
+
+            <div class="barcode-area">
+                <img
+                    id="codigoQR"
+                    alt="Código QR temporal del visitante"
+                >
+            </div>
+
+            <div class="numero-codigo">
+                Tiempo restante:
+                <strong id="contadorQR">--</strong>
+                segundos
+            </div>
+
+            <p class="instruccion">
+                Presenta este código QR al vigilante para
+                validar tu ingreso o salida.
+            </p>
+
+            <div id="estadoQR" class="estado-qr">
+                Generando código QR...
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const imagenQR = document.getElementById("codigoQR");
+    const contadorQR = document.getElementById("contadorQR");
+    const estadoQR = document.getElementById("estadoQR");
+
+    let temporizadorQR = null;
+    let generandoQR = false;
+    let fechaExpiracionQR = 0;
+
+    async function generarNuevoQR() {
+
+        if (generandoQR) return;
+
+        generandoQR = true;
+
+        clearInterval(temporizadorQR);
+
+        estadoQR.textContent = "Generando código QR...";
+
+        try {
+
+            const respuesta = await fetch(
+                "{{ url_for('generar_qr_temporal_visitante') }}",
+                {
+                    method: "POST",
+                    cache: "no-store"
+                }
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    datos.error || "No se pudo obtener el código QR."
+                );
+            }
+
+            imagenQR.src = datos.qr;
+            fechaExpiracionQR = datos.expira_en;
+
+            estadoQR.textContent = "Código QR activo";
+
+            actualizarContadorQR();
+
+            temporizadorQR = setInterval(() => {
+                actualizarContadorQR();
+            }, 1000);
+
+        } catch (error) {
+
+            estadoQR.textContent = error.message;
+            imagenQR.removeAttribute("src");
+            contadorQR.textContent = "--";
+
+        } finally {
+
+            generandoQR = false;
+
+        }
+    }
+
+    function actualizarContadorQR() {
+
+        const ahora = Math.floor(Date.now() / 1000);
+
+        const segundosRestantes = Math.max(
+            0,
+            Math.ceil(fechaExpiracionQR - ahora)
+        );
+
+        contadorQR.textContent = segundosRestantes;
+
+        if (segundosRestantes <= 0) {
+
+            clearInterval(temporizadorQR);
+
+            estadoQR.textContent = "Renovando código QR...";
+
+            generarNuevoQR();
+
+        }
+    }
+
+    generarNuevoQR();
+</script>
+
+</body>
+</html>

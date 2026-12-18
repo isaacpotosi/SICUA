@@ -1,0 +1,175 @@
+<!-- ==========================================================
+     MENÚ ÚNICO DEL ADMINISTRADOR - SICUA
+     Este archivo se reutiliza en todas las páginas administrativas.
+========================================================== -->
+
+<aside class="menu">
+
+    <!-- LOGO -->
+    <div class="marca">
+
+        <div class="logo">
+            <div class="logo-icono">
+                🔐
+            </div>
+
+            <div class="logo-texto">
+                SICUA
+            </div>
+        </div>
+
+        <div class="subtitulo">
+            Sistema Inteligente de
+            Control de Acceso Universitario
+        </div>
+
+    </div>
+
+
+    <!-- INFORMACIÓN DEL USUARIO -->
+    <div class="usuario-menu">
+
+        <div class="avatar">
+            👤
+        </div>
+
+        <div class="usuario-datos">
+
+            <strong>
+                {{ usuario["nombre"] }}
+            </strong>
+
+            <span>
+                Administrador
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================================
+         MENÚ PRINCIPAL
+    ======================================================= -->
+
+    <nav class="menu-opciones">
+
+        <!-- INICIO -->
+        <a
+            class="opcion"
+            href="/panel"
+        >
+            🏠
+
+            <span>
+                Inicio
+            </span>
+        </a>
+
+
+        <!-- MI PERFIL -->
+        <a
+            class="opcion"
+            href="/perfil"
+        >
+            👤
+
+            <span>
+                Mi perfil
+            </span>
+        </a>
+
+
+        <!-- INFORMACIÓN PROFESIONAL -->
+        <a
+            class="opcion"
+            href="/profesional"
+        >
+            💼
+
+            <span>
+                Información profesional
+            </span>
+        </a>
+
+
+        <!-- CREAR EVENTO -->
+        <a
+            class="opcion"
+            href="/admin/evento/crear"
+        >
+            📅
+
+            <span>
+                Crear evento
+            </span>
+        </a>
+
+
+        <!-- ADMINISTRAR USUARIOS -->
+        <a
+            class="opcion"
+            href="/admin/usuarios"
+        >
+            👥
+
+            <span>
+                Administrar usuarios
+            </span>
+        </a>
+
+
+        <!-- CONTROL DE ACCESO DEL ADMINISTRADOR -->
+        <a
+            class="opcion"
+            href="/control-administrador"
+        >
+            📷
+
+            <span>
+                Control de acceso
+            </span>
+        </a>
+
+
+        <!-- HISTORIAL GENERAL -->
+        <a
+            class="opcion"
+            href="/historial"
+        >
+            📋
+
+            <span>
+                Historial general
+            </span>
+        </a>
+
+
+        <!-- CONFIGURACIÓN -->
+        <a
+            class="opcion"
+            href="#"
+        >
+            ⚙️
+
+            <span>
+                Configuración
+            </span>
+        </a>
+
+    </nav>
+
+
+    <!-- CERRAR SESIÓN -->
+    <a
+        class="cerrar"
+        href="/logout"
+    >
+        ↪
+
+        <span>
+            Cerrar sesión
+        </span>
+    </a>
+
+</aside>
